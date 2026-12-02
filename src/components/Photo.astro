@@ -6,11 +6,13 @@ interface Props {
   priority?: boolean;
   ratio?: number;
   mobileRatio?: number;
+  widths?: number[];
 }
-const { photo, sizes, priority, ratio, mobileRatio } = Astro.props;
+const { photo, sizes, priority, ratio, mobileRatio, widths: requestedWidths } = Astro.props;
 const generate = (format: 'avif' | 'webp', crop?: number, mobile = false) => {
-  const width = Math.min(mobile ? 800 : 1440, photo.src.width, crop ? Math.floor(photo.src.height * crop) : photo.src.width);
-  const widths = [...[320, 420, 540, 660, 760, 960, 1200].filter((size) => size < width), width];
+  const maxWidth = requestedWidths ? Math.max(...requestedWidths) : mobile ? 800 : 1440;
+  const width = Math.min(maxWidth, photo.src.width, crop ? Math.floor(photo.src.height * crop) : photo.src.width);
+  const widths = [...(requestedWidths ?? [320, 420, 540, 660, 760, 960, 1200]).filter((size) => size < width), width];
   return getImage({
     src: photo.src, width, height: crop ? Math.round(width / crop) : undefined, widths,
     fit: crop ? 'cover' : undefined, position: 'centre', format, quality: format === 'avif' ? 53 : 73,

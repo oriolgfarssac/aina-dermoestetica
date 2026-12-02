@@ -10,7 +10,7 @@ module.exports = {
         startServerCommand: 'npm run preview -- --host 127.0.0.1 --port 4322',
         startServerReadyPattern: 'Local',
       }),
-      url: ['/', '/tractaments/', '/tractaments/neteja-facial/', '/reserva/'].map((path) => base + path),
+      url: ['/', '/tractaments/', '/tractaments/neteja-facial-profunda/', '/reserva/'].map((path) => base + path),
       numberOfRuns: 3,
       settings: {
         ...(desktop ? { preset: 'desktop' } : {}),

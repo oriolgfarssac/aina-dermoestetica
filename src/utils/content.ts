@@ -1,6 +1,7 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { locales, launch, type Locale } from '../config/site';
+import { whatsAppLink } from './booking';
 
 type Page = CollectionEntry<'pages'>;
 type Service = CollectionEntry<'services'>['data'];
@@ -17,6 +18,8 @@ const [pages, translations, services, businessEntry, navigation] = await Promise
 
 if (!businessEntry) throw new Error('Missing business.md');
 export const business = businessEntry.data;
+export const bookingNumber = business.whatsapp ?? business.phone?.slice(1);
+export const whatsappUrl = bookingNumber && whatsAppLink(bookingNumber);
 // Validate time zone names rather than discovering an invalid zone in a visitor's browser.
 new Intl.DateTimeFormat('ca', { timeZone: business.timezone });
 
@@ -49,6 +52,16 @@ export function pageUrl(locale: Locale, type: PageType) {
 export function servicesFor(locale: Locale) {
   return treatments.filter(({ data }) => data.locale === locale)
     .sort((a, b) => a.service.order - b.service.order || a.id.localeCompare(b.id));
+}
+
+export function groupedServices(items: Treatment[]) {
+  const groups = new Map<string, { label: string; items: Treatment[] }>();
+  for (const item of items) {
+    const key = item.service.category;
+    if (!groups.has(key)) groups.set(key, { label: item.data.category, items: [] });
+    groups.get(key)!.items.push(item);
+  }
+  return [...groups].map(([key, group]) => ({ key, ...group }));
 }
 
 export function treatmentUrl(treatment: Treatment) {
@@ -98,13 +111,13 @@ for (const locale of locales) {
 }
 
 if (launch) {
-  const missing = (['owner', 'taxId', 'email', 'phone', 'whatsapp', 'postalAddress'] as const)
+  const missing = (['owner', 'taxId', 'email', 'phone', 'postalAddress'] as const)
     .filter((key) => !business[key]);
   const drafts = [
     ...pages.filter(({ data }) => data.type !== '404' && !data.verified).map(({ id }) => id),
     ...services.filter(({ data }) => !data.verified).map(({ id }) => id),
   ];
-  if (!business.launchReady || missing.length || !business.hours.length || !services.length || drafts.length) {
-    throw new Error(`Launch is blocked. Confirm business details and hours (${missing.join(', ')}), set launchReady and verify content (${drafts.join(', ')}).`);
+  if (!business.launchReady || missing.length || !bookingNumber || !services.length || drafts.length) {
+    throw new Error(`Launch is blocked. Confirm business details (${missing.join(', ')}), set launchReady and verify content (${drafts.join(', ')}).`);
   }
 }

@@ -1,26 +1,47 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+const official = [
+  ['neteja-facial', 'limpieza-facial', 50],
+  ['neteja-facial-profunda', 'limpieza-facial-profunda', 80],
+  ['microneedling', 'microneedling', 100],
+  ['peelings-quimics', 'peelings-quimicos', 80],
+  ['skinbooster', 'skinbooster', 150],
+  ['mesoterapia-facial-vitamines', 'mesoterapia-facial-vitaminas', 60],
+  ['mesoterapia-facial-polinucleotids', 'mesoterapia-facial-polinucleotidos', 125],
+  ['inductor-col-lagen', 'inductor-colageno', 250],
+  ['llavis', 'labios', 250],
+  ['pomuls', 'pomulos', 250],
+  ['mento', 'menton', 250],
+  ['marcacio-mandibular', 'marcacion-mandibular', 250],
+  ['solcs-nasogenians-codi-de-barres', 'surcos-nasogenianos-codigo-de-barras', 200],
+] as const;
+const offers = new Map(official.flatMap(([ca, es, price]) => {
+  const expected = { price, ca: `/tractaments/${ca}/`, es: `/es/tratamientos/${es}/` };
+  return [[expected.ca, expected], [expected.es, expected]] as const;
+}));
+
 test('desktop navigation and equivalent treatment translations', async ({ page }) => {
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Navegació principal' });
   await nav.getByRole('link', { name: 'Tractaments' }).click();
   await expect(page).toHaveURL('/tractaments/');
   const cards = page.locator('article[data-category]');
-  await expect(cards).toHaveCount(3);
-  await page.getByRole('button', { name: 'Massatge', exact: true }).click();
-  await expect(cards.filter({ visible: true })).toHaveCount(1);
-  await page.getByRole('button', { name: 'Tots' }).click();
-  await expect(cards.filter({ visible: true })).toHaveCount(3);
-  await page.getByRole('link', { name: 'Veure el tractament · Neteja facial' }).click();
+  await expect(cards).toHaveCount(13);
+  await expect(page.locator('article[data-category="facial"]')).toHaveCount(8);
+  await expect(page.locator('article[data-category="fillers"]')).toHaveCount(5);
+  await page.getByRole('navigation', { name: 'Categories de tractaments' })
+    .getByRole('link', { name: 'Reompliments amb àcid hialurònic' }).click();
+  await expect(page).toHaveURL('/tractaments/#categoria-fillers');
+  await expect(page.locator('#categoria-fillers')).toBeFocused();
+  await page.getByRole('link', { name: 'Veure el tractament · Neteja facial', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Neteja facial');
   await page.getByRole('link', { name: 'Español' }).first().click();
   await expect(page).toHaveURL('/es/tratamientos/limpieza-facial/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Limpieza facial');
   await expect(page.locator('link[hreflang="ca"]')).toHaveAttribute('href', /\/tractaments\/neteja-facial\/$/);
-  await page.getByText('¿Puedo hacer preguntas antes de elegir?').click();
-  await expect(page.getByText('Sí. Puedes usar la página de contacto', { exact: false })).toBeVisible();
+  await expect(page.locator('.detail-meta')).toHaveText('50 €');
 });
 
 test('native mobile menu is keyboard operable', async ({ page }) => {
@@ -42,9 +63,9 @@ test('native mobile menu is keyboard operable', async ({ page }) => {
 test('catalogue and links work without JavaScript', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
   await page.goto('/tractaments/');
-  await expect(page.locator('article[data-category]')).toHaveCount(3);
-  await expect(page.getByRole('button', { name: 'Tots' })).toBeHidden();
-  await page.getByRole('link', { name: 'Veure el tractament · Neteja facial' }).click();
+  await expect(page.locator('article[data-category]')).toHaveCount(13);
+  await expect(page.getByRole('navigation', { name: 'Categories de tractaments' })).toBeVisible();
+  await page.getByRole('link', { name: 'Veure el tractament · Neteja facial', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Neteja facial');
   await page.close();
 });
@@ -52,7 +73,9 @@ test('catalogue and links work without JavaScript', async ({ browser, baseURL })
 test('sitemap entries, internal links, metadata and language counterparts resolve', async ({ page, request, baseURL }) => {
   const sitemap = await (await request.get('/sitemap-0.xml')).text();
   const published = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
-  expect(published).toHaveLength(20);
+  expect(published).toHaveLength(40);
+  expect(published.filter((path) => /^(?:\/tractaments|\/es\/tratamientos)\/[^/]+\/$/.test(path)).sort())
+    .toEqual([...offers.keys()].sort());
   expect(published).not.toContain('/es/404/');
   const pages = [...published, '/es/404/', '/unmatched-url/'];
   const checks = new Set<string>();
@@ -76,6 +99,18 @@ test('sitemap entries, internal links, metadata and language counterparts resolv
         expect(published).toContain(new URL(alt).pathname);
       }
     }
+    const offer = offers.get(path);
+    if (offer) {
+      const { '@graph': graph } = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+      const service = graph.find((entry: { '@type': string }) => entry['@type'] === 'Service');
+      expect(service.offers).toMatchObject({ price: offer.price, priceCurrency: 'EUR' });
+      expect(service.offers).not.toHaveProperty('availability');
+      await expect(page.locator('.detail-meta')).toContainText(String(offer.price));
+      for (const locale of ['ca', 'es'] as const) {
+        expect(new URL((await page.locator(`link[hreflang="${locale}"]`).getAttribute('href'))!).pathname).toBe(offer[locale]);
+        await expect(page.locator(`footer a[hreflang="${locale}"]`)).toHaveAttribute('href', offer[locale]);
+      }
+    }
     const hrefs = await page.locator('a[href], img[src]').evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute(node.tagName === 'IMG' ? 'src' : 'href')!));
     for (const href of hrefs) {
@@ -83,6 +118,7 @@ test('sitemap entries, internal links, metadata and language counterparts resolv
         expect(await page.locator(href).count()).toBe(1);
       } else {
         const url = new URL(href, baseURL);
+        if (url.hostname === 'wa.me') expect(url.pathname).toBe('/34670704229');
         if (url.origin === baseURL) checks.add(url.pathname + url.search);
       }
     }

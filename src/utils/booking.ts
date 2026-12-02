@@ -34,27 +34,32 @@ const minutes = (clock: string) => {
   return hours * 60 + mins;
 };
 
-export function preferredTimes(date: string, timezone: string, hours: Hours, step: number, duration: number, advance: number, now = new Date()) {
+export function isFutureTime(date: string, time: string, clock: ReturnType<typeof localClock>) {
+  return /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)
+    && (date > clock.date || (date === clock.date && `${time}:00` > clock.time));
+}
+
+export function preferredTimes(date: string, timezone: string, hours: Hours, step: number, duration: number | undefined, advance: number, now = new Date()) {
   const clock = localClock(timezone, now);
   if (!validDate(date, clock.date, dateAfter(clock.date, advance))) return [];
   const weekday = utcDate(date).getUTCDay() || 7;
   const times = new Set<string>();
   for (const window of hours.filter(({ day }) => day === weekday)) {
     const end = minutes(window.end);
-    for (let slot = minutes(window.start); slot + duration <= end; slot += step) {
+    for (let slot = minutes(window.start); slot < end && slot + (duration ?? 0) <= end; slot += step) {
       const hour = String(Math.floor(slot / 60)).padStart(2, '0');
       const minute = String(slot % 60).padStart(2, '0');
       const time = `${hour}:${minute}`;
-      if (date !== clock.date || `${time}:00` > clock.time) times.add(time);
+      if (isFutureTime(date, time, clock)) times.add(time);
     }
   }
   return [...times].sort();
 }
 
-export function message(copy: { greeting: string; request: string; closing: string }, entries: [string, string][]) {
-  return [copy.greeting, '', copy.request, '', ...entries.map(([key, value]) => `${key}: ${value}`), '', copy.closing].join('\n');
+export function message(copy: { greeting: string; request: string; availability: string; closing: string }, entries: [string, string][]) {
+  return [copy.greeting, '', copy.request, '', ...entries.map(([key, value]) => `${key}: ${value}`), '', copy.availability, '', copy.closing].join('\n');
 }
 
-export function whatsAppLink(number: string, text: string) {
-  return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+export function whatsAppLink(number: string, text?: string) {
+  return `https://wa.me/${number}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 }

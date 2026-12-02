@@ -26,11 +26,8 @@ aftercare: Després de la sessió
 precautions: Precaucions
 faq: Preguntes freqüents
 related: Altres tractaments
-example: Tractament de mostra
-samplePhoto: Fotografia il·lustrativa
-examplePrice: Preu orientatiu de la demostració
 unavailable: Sol·licituds tancades
-preview: Vista prèvia. Tractaments, tarifes i fotografies il·lustratius.
+preview: Previsualització del web.
 openingHours: Horari
-upcoming: Pendent de confirmar
+upcoming: Amb cita prèvia
 ---

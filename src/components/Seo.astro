@@ -16,7 +16,7 @@ interface Props {
 const { seo, locale, alternates, crumbs, social, treatment, notFound } = Astro.props;
 const origin = Astro.site!;
 const canonical = new URL(alternates[locale], origin);
-const ogPhoto = social ?? getPage(locale, 'home').data.hero;
+const ogPhoto = social ?? (treatment ? getPage(locale, 'about').data.photo : getPage(locale, 'home').data.hero);
 const shareRatio = 1200 / 630;
 const shareWidth = Math.min(1200, ogPhoto.src.width, Math.floor(ogPhoto.src.height * shareRatio));
 const image = await getImage({ src: ogPhoto.src, width: shareWidth, height: Math.round(shareWidth / shareRatio), fit: 'cover', format: 'jpeg', quality: 80 });

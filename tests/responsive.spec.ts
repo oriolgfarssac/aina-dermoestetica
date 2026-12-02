@@ -2,10 +2,12 @@ import { test, expect } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 
 const pages = [
-  ['home', '/'], ['treatments', '/tractaments/'], ['detail', '/tractaments/neteja-facial/'],
+  ['home', '/'], ['treatments', '/tractaments/'], ['detail', '/tractaments/neteja-facial-profunda/'],
+  ['text-detail', '/tractaments/mesoterapia-facial-polinucleotids/'],
   ['about', '/sobre-mi/'], ['booking', '/reserva/'], ['contact', '/contacte/'],
   ['privacy', '/privacitat/'], ['legal', '/avis-legal/'], ['404', '/unmatched-url/'],
-  ['es-home', '/es/'], ['es-treatments', '/es/tratamientos/'], ['es-detail', '/es/tratamientos/limpieza-facial/'],
+  ['es-home', '/es/'], ['es-treatments', '/es/tratamientos/'], ['es-detail', '/es/tratamientos/limpieza-facial-profunda/'],
+  ['es-text-detail', '/es/tratamientos/mesoterapia-facial-polinucleotidos/'],
   ['es-about', '/es/sobre-mi/'], ['es-booking', '/es/reserva/'], ['es-contact', '/es/contacto/'],
   ['es-privacy', '/es/privacidad/'], ['es-legal', '/es/aviso-legal/'], ['es-404', '/es/404/'],
 ];

@@ -26,11 +26,8 @@ aftercare: Después de la sesión
 precautions: Precauciones
 faq: Preguntas frecuentes
 related: Otros tratamientos
-example: Tratamiento de muestra
-samplePhoto: Fotografía ilustrativa
-examplePrice: Precio orientativo de la demostración
 unavailable: Solicitudes cerradas
-preview: Vista previa. Tratamientos, tarifas y fotografías ilustrativos.
+preview: Vista previa del sitio web.
 openingHours: Horario
-upcoming: Pendiente de confirmar
+upcoming: Con cita previa
 ---

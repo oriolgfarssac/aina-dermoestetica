@@ -10,7 +10,7 @@ intro: Tria un tractament i proposa un dia i una hora. L’Aina et confirmarà l
 form:
   treatment: Tractament
   chooseTreatment: Tria un tractament
-  date: Dia preferit
+  date: Data preferida
   time: Hora preferida
   chooseTime: Tria una hora
   name: Nom
@@ -23,15 +23,17 @@ form:
   noTreatments: Ara mateix no hi ha tractaments que es puguin sol·licitar.
   duration: Durada
   price: Preu
-  confirmation: L’hora és una preferència. La cita queda pendent fins que l’Aina et respongui.
+  confirmation: Obre WhatsApp i envia el missatge que has revisat. La data i l’hora són una preferència. La cita queda pendent fins que l’Aina te la confirmi.
   privacy: Fes servir només el teu nom. Evita incloure informació de salut. Quan obris WhatsApp, el servei rebrà el text del missatge.
-  dateError: Tria un dia amb hores dins del període de sol·licitud.
-  timeError: Tria una hora de la llista.
+  dateError: Tria una data vàlida dins del període de sol·licitud.
+  timeError: Indica una hora futura per a la data escollida.
   treatmentError: Tria un tractament de la llista.
   nameError: Escriu un nom d’entre 2 i 80 caràcters.
   javascript: Activa JavaScript per preparar la sol·licitud.
   greeting: Hola Aina!
-  request: M’agradaria demanar una cita.
-  closing: Tens disponibilitat? Gràcies!
+  request: M'agradaria reservar una cita.
+  closing: Moltes gràcies!
+  availability: Tens disponibilitat?
 slug: reserva
+verified: true
 ---

@@ -1,8 +1,8 @@
 ---
 import Brand from './Brand.astro';
 import Language from './Language.astro';
-import { getNav, pageUrl, business } from '../utils/content';
-import { launch, labels, type Locale } from '../config/site';
+import { getNav, pageUrl, business, whatsappUrl } from '../utils/content';
+import { labels, type Locale } from '../config/site';
 interface Props { locale: Locale; alternates: Record<Locale, string> }
 const { locale, alternates } = Astro.props;
 const copy = getNav(locale);
@@ -19,10 +19,10 @@ const links = ['treatments', 'about', 'booking', 'contact'] as const;
       </nav>
       <div class="footer-links">
         <a href={business.instagram}>{copy.instagram}</a>
-        {launch && business.whatsapp && <a href={`https://wa.me/${business.whatsapp}`}>{copy.whatsapp}</a>}
+        {whatsappUrl && <a href={whatsappUrl}>{copy.whatsapp}</a>}
         {business.email && <a href={`mailto:${business.email}`}>{business.email}</a>}
         {business.phone && <a href={`tel:${business.phone}`}>{business.phone}</a>}
-        {address && <address>{address.street}<br />{address.postalCode} {address.locality}</address>}
+        {address && <address>{address.street}<br />{[address.postalCode, address.locality].filter(Boolean).join(' ')}</address>}
       </div>
       <div>
         <p class="mb-2 font-semibold">{copy.openingHours}</p>

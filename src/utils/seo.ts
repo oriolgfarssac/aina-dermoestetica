@@ -1,4 +1,4 @@
-import { launch, type Locale } from '../config/site';
+import type { Locale } from '../config/site';
 import { business, pageUrl, treatmentUrl, type Treatment } from './content';
 
 export type Crumb = { label: string; href: string };
@@ -8,7 +8,7 @@ export function structuredData(origin: URL, locale: Locale, crumbs: Crumb[], tre
   const id = (fragment: string) => url('/#' + fragment);
   const reference = (fragment: string) => ({ '@id': id(fragment) });
   const graph: object[] = [];
-  if (launch) {
+  if (business.postalAddress) {
     const { postalAddress: address, geo, hours } = business;
     const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
     graph.push({
@@ -20,26 +20,26 @@ export function structuredData(origin: URL, locale: Locale, crumbs: Crumb[], tre
         addressLocality: address.locality, addressRegion: address.region,
         postalCode: address.postalCode, addressCountry: address.country },
       geo: geo && { '@type': 'GeoCoordinates', ...geo },
-      openingHoursSpecification: hours.map(({ day, start, end }) => ({
+      openingHoursSpecification: hours.length ? hours.map(({ day, start, end }) => ({
         '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/' + days[day - 1], opens: start, closes: end,
-      })),
-    }, {
+      })) : undefined,
+    });
+    if (business.owner) graph.push({
       '@type': 'Person', '@id': id('aina'), name: business.owner, url: url(pageUrl(locale, 'about')), worksFor: reference('business'),
-    }, {
+    });
+    graph.push({
       '@type': 'WebSite', '@id': id('site'), name: business.name, url: url('/'), inLanguage: ['ca', 'es'], publisher: reference('business'),
     });
-    if (treatment?.service.verified) {
-      graph.push({
-        '@type': 'Service', '@id': url(treatmentUrl(treatment) + '#service'), url: url(treatmentUrl(treatment)),
-        name: treatment.data.name, description: treatment.data.intro, provider: reference('business'),
-        serviceType: treatment.data.category, areaServed: business.areaServed,
-        offers: {
-          '@type': 'Offer', price: treatment.service.price, priceCurrency: 'EUR',
-          availability: 'https://schema.org/' + (treatment.service.available ? 'InStock' : 'OutOfStock'),
-          url: url(treatmentUrl(treatment)),
-        },
-      });
-    }
+  }
+  if (treatment?.service.verified) {
+    const serviceUrl = url(treatmentUrl(treatment));
+    graph.push({
+      '@type': 'Service', '@id': serviceUrl + '#service', url: serviceUrl,
+      name: treatment.data.name, description: treatment.data.intro,
+      provider: business.postalAddress ? reference('business') : { '@type': 'Organization', name: business.name },
+      serviceType: treatment.data.category, areaServed: business.areaServed,
+      offers: { '@type': 'Offer', price: treatment.service.price, priceCurrency: 'EUR', url: serviceUrl },
+    });
   }
   if (crumbs.length > 1) graph.push({
     '@type': 'BreadcrumbList',

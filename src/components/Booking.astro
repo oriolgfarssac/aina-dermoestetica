@@ -1,25 +1,27 @@
 ---
-import { business, getNav, pageUrl, servicesFor, type PageData } from '../utils/content';
-import { labels, launch, regionalLocales } from '../config/site';
+import { bookingNumber, business, getNav, groupedServices, pageUrl, servicesFor, whatsappUrl, type PageData } from '../utils/content';
+import { labels, regionalLocales } from '../config/site';
 interface Props { data: PageData<'booking'> }
 const { data } = Astro.props;
 const { locale, form } = data;
 const nav = getNav(locale);
 const { money } = labels(locale);
-const treatments = servicesFor(locale).filter(({ service }) => service.available).map(({ data, service }) => ({
+const available = servicesFor(locale).filter(({ service }) => service.available);
+const groups = groupedServices(available);
+const treatments = available.map(({ data, service }) => ({
   id: data.treatment, name: data.name, duration: service.duration, price: money(service.price),
 }));
 const config = {
   treatments, form, locale: regionalLocales[locale], timezone: business.timezone,
-  hours: launch ? business.hours : business.demoHours,
-  number: launch ? business.whatsapp : undefined,
+  hours: business.hours,
+  number: bookingNumber,
   step: business.slotMinutes, advance: business.advanceDays,
 };
 ---
 <section class="shell booking-layout">
   <div class="page-intro booking-intro">
     <p class="kicker">{data.kicker}</p><h1>{data.title}</h1><p>{data.intro}</p>
-    <div class="booking-note"><p>{form.confirmation}</p>{!launch && <p>{form.deliveryPending}</p>}</div>
+    <div class="booking-note"><p>{form.confirmation}</p>{!bookingNumber && <p>{form.deliveryPending}</p>}</div>
   </div>
   <div class="booking-card" data-booking data-config={JSON.stringify(config)}>
     {treatments.length ? <>
@@ -29,7 +31,9 @@ const config = {
             <label for="booking-treatment">{form.treatment}</label>
             <select id="booking-treatment" required aria-describedby="booking-treatment-error booking-service-meta">
               <option value="">{form.chooseTreatment}</option>
-              {treatments.map(({ id, name }) => <option value={id}>{name}</option>)}
+              {groups.map(({ label, items }) => <optgroup label={label}>
+                {items.map(({ data }) => <option value={data.treatment}>{data.name}</option>)}
+              </optgroup>)}
             </select>
             <p class="field-error" id="booking-treatment-error" hidden>{form.treatmentError}</p>
             <p id="booking-service-meta" class="service-meta" aria-live="polite"></p>
@@ -42,9 +46,9 @@ const config = {
             </div>
             <div class="field">
               <label for="booking-time">{form.time}</label>
-              <select id="booking-time" required disabled aria-describedby="booking-time-error booking-no-times">
+              {config.hours.length ? <select id="booking-time" required disabled aria-describedby="booking-time-error booking-no-times">
                 <option value="">{form.chooseTime}</option>
-              </select>
+              </select> : <input id="booking-time" type="time" required disabled aria-describedby="booking-time-error" />}
               <p id="booking-no-times" aria-live="polite"></p>
               <p class="field-error" id="booking-time-error" hidden>{form.timeError}</p>
             </div>
@@ -62,7 +66,7 @@ const config = {
         <h2 tabindex="-1" id="review-title">{form.reviewTitle}</h2>
         <dl data-summary class="summary-list"></dl>
         <div class="flex flex-wrap gap-3">
-          {config.number && <a class="button button-dark" data-send>{form.send}</a>}
+          {whatsappUrl && <a class="button button-dark" href={whatsappUrl} data-send>{form.send}</a>}
           <button type="button" class="button button-outline" data-amend>{form.amend}</button>
         </div>
       </section>
@@ -71,14 +75,14 @@ const config = {
   </div>
 </section>
 <script>
-  import { dateAfter, dateLabel, localClock, message, preferredTimes, validDate, whatsAppLink, type Hours } from '../utils/booking';
+  import { dateAfter, dateLabel, isFutureTime, localClock, message, preferredTimes, validDate, whatsAppLink, type Hours } from '../utils/booking';
   import type { PageData } from '../utils/content';
 
   const wrapper = document.querySelector<HTMLElement>('[data-booking]')!;
   const formElement = wrapper.querySelector('form');
   if (formElement) {
     type Config = {
-      treatments: { id: string; name: string; duration: number; price: string }[];
+      treatments: { id: string; name: string; duration?: number; price: string }[];
       form: PageData<'booking'>['form']; locale: string; timezone: string;
       hours: Hours; number?: string; step: number; advance: number;
     };
@@ -87,7 +91,7 @@ const config = {
     const fieldset = formElement.querySelector('fieldset')!;
     const treatment = formElement.querySelector<HTMLSelectElement>('#booking-treatment')!;
     const date = formElement.querySelector<HTMLInputElement>('#booking-date')!;
-    const time = formElement.querySelector<HTMLSelectElement>('#booking-time')!;
+    const time = formElement.querySelector<HTMLInputElement | HTMLSelectElement>('#booking-time')!;
     const name = formElement.querySelector<HTMLInputElement>('#booking-name')!;
     const review = wrapper.querySelector<HTMLElement>('[data-review]')!;
     const send = review.querySelector<HTMLAnchorElement>('[data-send]');
@@ -103,15 +107,21 @@ const config = {
     function updateTimes() {
       updateRange();
       const service = selected();
-      const previous = time.value;
       const isValid = validDate(date.value, date.min, date.max);
-      const times = service && isValid ? preferredTimes(date.value, timezone, hours, step, service.duration, advance) : [];
-      time.replaceChildren(new Option(form.chooseTime, ''), ...times.map((slot) => new Option(slot, slot)));
-      if (times.includes(previous)) time.value = previous;
-      time.disabled = times.length === 0;
-      empty.textContent = service && isValid && !times.length ? form.noTimes : '';
-      meta.textContent = service ? `${form.price}: ${service.price} · ${form.duration}: ${service.duration} min` : '';
+      time.disabled = !isValid || !service;
+      if (time instanceof HTMLSelectElement) {
+        const previous = time.value;
+        const times = service && isValid ? preferredTimes(date.value, timezone, hours, step, service.duration, advance) : [];
+        time.replaceChildren(new Option(form.chooseTime, ''), ...times.map((slot) => new Option(slot, slot)));
+        if (times.includes(previous)) time.value = previous;
+        time.disabled = times.length === 0;
+        empty.textContent = service && isValid && !times.length ? form.noTimes : '';
+      }
+      const duration = service?.duration ? ` · ${form.duration}: ${service.duration} min` : '';
+      meta.textContent = service ? `${form.price}: ${service.price}${duration}` : '';
     }
+
+    const validTime = () => !time.disabled && isFutureTime(date.value, time.value, localClock(timezone));
 
     function error(field: HTMLInputElement | HTMLSelectElement, invalid: boolean) {
       field.toggleAttribute('aria-invalid', invalid);
@@ -152,7 +162,7 @@ const config = {
       const issues = [
         [treatment, !service],
         [date, !validDate(date.value, date.min, date.max) || (time.disabled && Boolean(service))],
-        [time, !time.disabled && !time.value],
+        [time, !time.disabled && !validTime()],
         [name, customer.length < 2 || customer.length > 80],
       ] as const;
       for (const [field, invalid] of issues) error(field, invalid);
@@ -163,9 +173,10 @@ const config = {
       }
 
       const entries: [string, string][] = [
-        [form.name, customer], [form.treatment, service.name], [form.date, dateLabel(date.value, locale)],
-        [form.time, time.value], [form.price, service.price], [form.duration, `${service.duration} min`],
+        [form.name, customer], [form.treatment, service.name], [form.price, service.price],
+        [form.date, dateLabel(date.value, locale)], [form.time, time.value],
       ];
+      if (service.duration) entries.push([form.duration, `${service.duration} min`]);
       const rows = entries.map(([label, value]) => {
         const row = document.createElement('div');
         const term = document.createElement('dt');
@@ -183,9 +194,8 @@ const config = {
     });
     review.querySelector('[data-amend]')!.addEventListener('click', showEdit);
     send?.addEventListener('click', (event) => {
-      const previous = time.value;
       updateTimes();
-      if (previous && time.value === previous) return;
+      if (validTime()) return;
       event.preventDefault();
       showEdit();
       error(time.disabled ? date : time, true);

@@ -2,12 +2,13 @@
 type: treatments
 locale: es
 seo:
-  title: Tratamientos faciales | Aina Dermoestètica
-  description: Consulta qué incluye cada sesión, la duración y el precio para elegir con calma.
+  title: Tratamientos faciales y precios en Barcelona | Aina Dermoestètica
+  description: Consulta los tratamientos de cuidado y regeneración facial y los rellenos con ácido hialurónico en Barcelona.
 kicker: CARTA DE TRATAMIENTOS
 title: Tratamientos faciales
-intro: Consulta qué incluye cada sesión, la duración y el precio para elegir con calma.
-all: Todos
+intro: Consulta los tratamientos de cuidado y regeneración facial y los rellenos con ácido hialurónico en Barcelona.
 empty: Todavía no hay tratamientos en esta categoría.
 slug: tratamientos
+verified: true
+categoriesLabel: Categorías de tratamientos
 ---

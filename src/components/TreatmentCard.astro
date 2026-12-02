@@ -7,19 +7,23 @@ const { item, booking } = Astro.props;
 const { data, service } = item;
 const copy = getNav(data.locale);
 const { money } = labels(data.locale);
-const Heading = booking ? 'h2' : 'h3';
 ---
-<article class="treatment-card" data-category={service.category}>
-  <a class="card-photo" href={treatmentUrl(item)} aria-label={data.name}>
-    <Photo photo={data.photo} ratio={4 / 3} sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 999px) 46vw, 395px" />
-  </a>
+<article class:list={['treatment-card', { 'catalogue-treatment': booking, 'text-treatment': !booking && !data.photo }]} data-category={service.category}>
+  {data.photo && <a class="card-photo" href={treatmentUrl(item)} aria-label={data.name}>
+    <Photo photo={data.photo} ratio={4 / 3} widths={booking ? [112, 224, 336] : undefined}
+      sizes={booking ? '112px' : '(max-width: 599px) calc(100vw - 40px), (max-width: 999px) 46vw, 395px'} />
+  </a>}
   <div class="card-content">
-    <p class="kicker">{service.verified ? data.category : copy.example}</p>
-    <Heading><a href={treatmentUrl(item)}>{data.name}</a></Heading>
-    <p>{data.intro}</p>
-    <div class="card-meta">
-      <span>{service.duration} min</span><strong>{money(service.price)}</strong>
+    {!booking && <p class="kicker">{data.category}</p>}
+    <div class="card-title">
+      <h3><a href={treatmentUrl(item)}>{data.name}</a></h3>
+      {booking && <strong>{money(service.price)}</strong>}
     </div>
+    <p>{data.intro}</p>
+    {!booking && <div class="card-meta">
+      {service.duration && <span>{service.duration} min</span>}<strong>{money(service.price)}</strong>
+    </div>}
+    {booking && service.duration && <p class="text-sm">{service.duration} min</p>}
     <div class="card-links">
       <a class="text-link" href={treatmentUrl(item)} aria-label={`${copy.details} · ${data.name}`}>{copy.details}</a>
       {booking && service.available && <a class="text-link" href={bookingUrl(item)} aria-label={`${copy.booking} · ${data.name}`}>{copy.booking}</a>}

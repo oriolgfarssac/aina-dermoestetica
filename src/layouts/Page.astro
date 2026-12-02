@@ -6,8 +6,8 @@ import Catalogue from '../components/Catalogue.astro';
 import Booking from '../components/Booking.astro';
 import Photo from '../components/Photo.astro';
 import Appointment from '../components/Appointment.astro';
-import { business, getNav, pageUrl, pageAlternates } from '../utils/content';
-import { labels, launch } from '../config/site';
+import { business, getNav, pageUrl, pageAlternates, whatsappUrl } from '../utils/content';
+import { labels } from '../config/site';
 
 interface Props { page: CollectionEntry<'pages'> }
 const { page } = Astro.props;
@@ -32,8 +32,7 @@ const { weekday } = labels(locale);
         <p class="kicker">{data.kicker}</p><h1>{data.title}</h1><p>{data.intro}</p>
         <a class="text-link" href={pageUrl(locale, 'booking')}>{nav.booking}</a>
       </div>
-      <figure><Photo photo={data.photo} priority ratio={1.13} sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 767px) calc(100vw - 64px), 568px" />
-        {!launch && <figcaption>{nav.samplePhoto}</figcaption>}</figure>
+      <figure><Photo photo={data.photo} priority ratio={1.13} sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 767px) calc(100vw - 64px), 568px" /></figure>
     </section>
     <div class="about-band">
       <section class="shell section-pad">
@@ -50,12 +49,12 @@ const { weekday } = labels(locale);
       <div class="contact-grid">
         <section><h2>{data.channels}</h2><div class="footer-links">
           <a class="text-link" href={business.instagram}>{nav.instagram}</a>
-          {launch && business.whatsapp && <a class="text-link" href={`https://wa.me/${business.whatsapp}`}>{nav.whatsapp}</a>}
+          {whatsappUrl && <a class="text-link" href={whatsappUrl}>{nav.whatsapp}</a>}
           {business.email && <a class="text-link" href={`mailto:${business.email}`}>{business.email}</a>}
           {business.phone && <a class="text-link" href={`tel:${business.phone}`}>{business.phone}</a>}
         </div></section>
         <section><h2>{data.location}</h2>
-          {address ? <address>{address.street}<br />{address.postalCode} {address.locality}</address> : <p>{data.pendingLocation}</p>}
+          {address ? <address>{address.street}<br />{[address.postalCode, address.locality].filter(Boolean).join(' ')}</address> : <p>{data.pendingLocation}</p>}
           {business.googleBusiness && <a class="text-link" href={business.googleBusiness}>{data.directions}</a>}
         </section>
         <section><h2>{data.hours}</h2>
