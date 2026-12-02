@@ -14,7 +14,6 @@ footerNavigation: Navegació del peu
 breadcrumbs: Fil d’Ariadna
 strapline: Cura facial personalitzada.
 instagram: Instagram
-whatsapp: WhatsApp
 phone: Telèfon
 email: Correu electrònic
 details: Veure el tractament
@@ -27,7 +26,6 @@ precautions: Precaucions
 faq: Preguntes freqüents
 related: Altres tractaments
 unavailable: Sol·licituds tancades
-preview: Previsualització del web.
 openingHours: Horari
 upcoming: Amb cita prèvia
 ---

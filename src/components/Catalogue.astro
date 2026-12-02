@@ -15,7 +15,7 @@ const groups = groupedServices(servicesFor(data.locale));
   {groups.length ? groups.map(({ key, label, items }) => (
     <section class="catalogue-category" aria-labelledby={`categoria-${key}`}>
       <h2 id={`categoria-${key}`} tabindex="-1">{label}</h2>
-      <div class="catalogue-list">
+      <div class="treatment-grid">
         {items.map((item) => <TreatmentCard {item} booking />)}
       </div>
     </section>

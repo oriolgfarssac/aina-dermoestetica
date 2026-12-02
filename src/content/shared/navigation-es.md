@@ -14,7 +14,6 @@ footerNavigation: Navegación del pie
 breadcrumbs: Ruta de navegación
 strapline: Cuidado facial personalizado.
 instagram: Instagram
-whatsapp: WhatsApp
 phone: Teléfono
 email: Correo electrónico
 details: Ver tratamiento
@@ -27,7 +26,6 @@ precautions: Precauciones
 faq: Preguntas frecuentes
 related: Otros tratamientos
 unavailable: Solicitudes cerradas
-preview: Vista previa del sitio web.
 openingHours: Horario
 upcoming: Con cita previa
 ---

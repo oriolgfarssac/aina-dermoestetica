@@ -4,7 +4,7 @@ import Seo from '../components/Seo.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getNav, type StandardPage, type Treatment } from '../utils/content';
-import { launch, type Locale } from '../config/site';
+import type { Locale } from '../config/site';
 import type { Crumb } from '../utils/seo';
 interface Props {
   seo: { title: string; description: string };
@@ -32,7 +32,6 @@ const copy = getNav(locale);
       </nav>}
       <slot />
     </main>
-    {!launch && <aside class="preview-strip"><div class="shell">{copy.preview}</div></aside>}
     <Footer {locale} {alternates} />
   </body>
 </html>

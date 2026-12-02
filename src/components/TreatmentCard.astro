@@ -7,17 +7,13 @@ const { data, service } = item;
 const copy = getNav(data.locale);
 const { money } = labels(data.locale);
 ---
-<article class:list={['treatment-card', { 'catalogue-treatment': booking }]} data-category={service.category}>
-  {!booking && <p class="kicker">{data.category}</p>}
-  <div class="card-title">
-    <h3><a href={treatmentUrl(item)}>{data.name}</a></h3>
-    {booking && <strong>{money(service.price)}</strong>}
-  </div>
+<article class="treatment-card" data-category={service.category}>
+  <p class="kicker">{data.category}</p>
+  <h3><a href={treatmentUrl(item)}>{data.name}</a></h3>
   <p>{data.intro}</p>
-  {!booking && <div class="card-meta">
+  <div class="card-meta">
     {service.duration && <span>{service.duration} min</span>}<strong>{money(service.price)}</strong>
-  </div>}
-  {booking && service.duration && <p class="text-sm">{service.duration} min</p>}
+  </div>
   <div class="card-links">
     <a class="text-link" href={treatmentUrl(item)} aria-label={`${copy.details} · ${data.name}`}>{copy.details}</a>
     {booking && service.available && <a class="text-link" href={bookingUrl(item)} aria-label={`${copy.booking} · ${data.name}`}>{copy.booking}</a>}

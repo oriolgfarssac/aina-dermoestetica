@@ -69,10 +69,10 @@ const navigation = defineCollection({
   schema: z.object({
     home: text, treatments: text, about: text, booking: text, contact: text, privacy: text, legal: text,
     skip: text, menu: text, language: text, navigation: text, footerNavigation: text, breadcrumbs: text,
-    strapline: text, instagram: text, whatsapp: text, phone: text, email: text, details: text,
+    strapline: text, instagram: text, phone: text, email: text, details: text,
     gallery: text, benefits: text, suitability: text, preparation: text, aftercare: text, precautions: text,
     faq: text, related: text, unavailable: text,
-    preview: text, openingHours: text, upcoming: text,
+    openingHours: text, upcoming: text,
   }),
 });
 
