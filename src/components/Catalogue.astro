@@ -1,0 +1,35 @@
+---
+import TreatmentCard from './TreatmentCard.astro';
+import { servicesFor, type PageData } from '../utils/content';
+interface Props { data: PageData<'treatments'> }
+const { data } = Astro.props;
+const items = servicesFor(data.locale);
+const categories = new Map(items.map(({ data, service }) => [service.category, data.category]));
+---
+<section class="shell catalogue">
+  <header class="page-intro">
+    <p class="kicker">{data.kicker}</p><h1>{data.title}</h1><p>{data.intro}</p>
+  </header>
+  {categories.size > 1 && <>
+    <noscript><style is:inline>[data-filters] { display: none; }</style></noscript>
+    <div class="filter-row" data-filters>
+      <button type="button" aria-pressed="true" data-filter="" disabled>{data.all}</button>
+      {[...categories].map(([key, label]) => <button type="button" aria-pressed="false" data-filter={key} disabled>{label}</button>)}
+    </div>
+  </>}
+  {items.length > 0 ? <div class="treatment-grid">{items.map((item) => <TreatmentCard {item} booking />)}</div> : <p>{data.empty}</p>}
+</section>
+<script>
+  const filters = document.querySelector<HTMLElement>('[data-filters]');
+  if (filters) {
+    const buttons = filters.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('[data-category]');
+    for (const button of buttons) {
+      button.disabled = false;
+      button.addEventListener('click', () => {
+        for (const candidate of buttons) candidate.setAttribute('aria-pressed', String(candidate === button));
+        for (const card of cards) card.hidden = Boolean(button.dataset.filter) && card.dataset.category !== button.dataset.filter;
+      });
+    }
+  }
+</script>

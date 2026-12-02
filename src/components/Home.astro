@@ -1,0 +1,48 @@
+---
+import Photo from './Photo.astro';
+import Appointment from './Appointment.astro';
+import TreatmentCard from './TreatmentCard.astro';
+import { pageUrl, servicesFor, type PageData } from '../utils/content';
+interface Props { data: PageData<'home'> }
+const { data } = Astro.props;
+const { locale } = data;
+const featured = servicesFor(locale).filter(({ service }) => service.featured && service.available);
+---
+<section class="hero">
+  <div class="shell hero-layout">
+    <div class="hero-copy">
+      <p class="kicker"><span class="kicker-rule" aria-hidden="true"></span>{data.kicker}</p>
+      <h1>{data.title}<br /><em>{data.emphasis}</em></h1>
+      <p class="hero-description">{data.intro}</p>
+      <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
+        <a class="button button-dark" href={pageUrl(locale, 'treatments')}>{data.primary}</a>
+        <a class="text-link" href={pageUrl(locale, 'about')}>{data.secondary}</a>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <Photo photo={data.hero} priority ratio={0.94} mobileRatio={1.13} sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 767px) calc(100vw - 64px), (max-width: 1300px) 46vw, 600px" />
+      {data.heroCaption && <figcaption>{data.heroCaption}</figcaption>}
+    </figure>
+  </div>
+</section>
+{featured.length > 0 && <section class="shell section-pad">
+  <div class="section-heading">
+    <h2>{data.featured.title}</h2><p>{data.featured.description}</p>
+  </div>
+  <div class="treatment-grid">{featured.map((item) => <TreatmentCard {item} />)}</div>
+</section>}
+<section class="about-band">
+  <div class="shell editorial-split">
+    <figure><Photo photo={data.about.photo} ratio={1.13} sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 767px) calc(100vw - 64px), 568px" /></figure>
+    <div class="editorial-copy">
+      <p class="kicker">{data.about.kicker}</p><h2>{data.about.title}</h2>
+      <p>{data.about.description}</p>
+      <a class="text-link" href={pageUrl(locale, 'about')}>{data.about.cta}</a>
+    </div>
+  </div>
+</section>
+<section class="shell section-pad">
+  <div class="section-heading"><h2>{data.values.title}</h2><p>{data.values.description}</p></div>
+  <dl class="values-list">{data.values.items.map(({ title, description }) => <div><dt>{title}</dt><dd>{description}</dd></div>)}</dl>
+</section>
+<Appointment {locale} content={data.appointment} />

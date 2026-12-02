@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getNav, type StandardPage, type Treatment } from '../utils/content';
+import { launch, type Locale } from '../config/site';
+import type { Crumb } from '../utils/seo';
+interface Props {
+  seo: { title: string; description: string };
+  locale: Locale;
+  alternates: Record<Locale, string>;
+  current: StandardPage | '404';
+  crumbs?: Crumb[];
+  social?: { src: ImageMetadata; alt: string };
+  treatment?: Treatment;
+}
+const { locale, current, crumbs = [], ...rest } = Astro.props;
+const { alternates } = rest;
+const copy = getNav(locale);
+---
+<!doctype html>
+<html lang={locale}>
+  <head><Seo {locale} {crumbs} notFound={current === '404'} {...rest} /></head>
+  <body>
+    <Header {locale} {alternates} {current} />
+    <main id="main" tabindex="-1">
+      {crumbs.length > 0 && <nav class="shell crumbs" aria-label={copy.breadcrumbs}>
+        <ol>{crumbs.map(({ label, href }, index) => <li>
+          {index === crumbs.length - 1 ? <span aria-current="page">{label}</span> : <a href={href}>{label}</a>}
+        </li>)}</ol>
+      </nav>}
+      <slot />
+    </main>
+    {!launch && <aside class="preview-strip"><div class="shell">{copy.preview}</div></aside>}
+    <Footer {locale} {alternates} />
+  </body>
+</html>

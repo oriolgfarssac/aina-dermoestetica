@@ -1,0 +1,63 @@
+---
+import { render } from 'astro:content';
+import SiteLayout from './SiteLayout.astro';
+import Photo from '../components/Photo.astro';
+import TreatmentCard from '../components/TreatmentCard.astro';
+import { getNav, pageUrl, treatmentUrl, treatmentAlternates, servicesFor, bookingUrl, type Treatment } from '../utils/content';
+import { labels } from '../config/site';
+interface Props { item: Treatment }
+const { item } = Astro.props;
+const { data, service } = item;
+const { locale } = data;
+const nav = getNav(locale);
+const { money } = labels(locale);
+const { Content } = await render(item);
+const crumbs = [
+  { label: nav.home, href: pageUrl(locale, 'home') },
+  { label: nav.treatments, href: pageUrl(locale, 'treatments') },
+  { label: data.name, href: treatmentUrl(item) },
+];
+const related = servicesFor(locale).filter((other) => other.id !== item.id && other.service.available)
+  .sort((a, b) => Number(b.service.category === service.category) - Number(a.service.category === service.category)).slice(0, 3);
+const notes = ['suitability', 'preparation', 'aftercare', 'precautions'] as const;
+---
+<SiteLayout {locale} {crumbs} seo={data.seo} social={data.photo} current="treatments" treatment={item} alternates={treatmentAlternates(item)}>
+  <article>
+    <header class="shell detail-hero editorial-split">
+      <div class="page-intro">
+        <p class="kicker">{service.verified ? data.category : nav.example}</p>
+        <h1>{data.name}</h1><p>{data.intro}</p>
+        <div class="detail-meta"><strong>{money(service.price)}</strong><span>{service.duration} min</span></div>
+        {!service.verified && <p class="detail-sample">{nav.examplePrice}</p>}
+        {service.available ? <a class="button button-dark" href={bookingUrl(item)}>{nav.booking}</a> : <p>{nav.unavailable}</p>}
+      </div>
+      <figure><Photo photo={data.photo} priority ratio={4 / 3} sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 767px) calc(100vw - 64px), (max-width: 1300px) 45vw, 568px" />
+        {!service.verified && <figcaption>{nav.samplePhoto}</figcaption>}
+      </figure>
+    </header>
+    <div class="shell detail-body">
+      <div class="prose">
+        <Content />
+        <h2>{nav.benefits}</h2>
+        <ul>{data.benefits.map((benefit) => <li>{benefit}</li>)}</ul>
+      </div>
+      <dl class="detail-notes">
+        {notes.map((key) => <div><dt>{nav[key]}</dt><dd>{data[key]}</dd></div>)}
+      </dl>
+    </div>
+    {data.gallery.length > 0 && <section class="shell gallery">
+      <h2>{nav.gallery}</h2>
+      <div class="gallery-grid">{data.gallery.map((photo) => <Photo {photo} ratio={4 / 3} sizes="(max-width: 599px) calc(100vw - 40px), 610px" />)}</div>
+    </section>}
+    <section class="about-band">
+      <div class="shell section-pad faq">
+        <h2>{nav.faq}</h2>
+        <div>{data.faq.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
+      </div>
+    </section>
+  </article>
+  {related.length > 0 && <section class="shell section-pad">
+    <div class="section-heading"><h2>{nav.related}</h2></div>
+    <div class="treatment-grid">{related.map((other) => <TreatmentCard item={other} />)}</div>
+  </section>}
+</SiteLayout>

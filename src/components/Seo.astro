@@ -1,0 +1,53 @@
+---
+import { getImage } from 'astro:assets';
+import { business, getPage } from '../utils/content';
+import { launch, type Locale } from '../config/site';
+import { structuredData, type Crumb } from '../utils/seo';
+import type { Treatment } from '../utils/content';
+interface Props {
+  seo: { title: string; description: string };
+  locale: Locale;
+  alternates: Record<Locale, string>;
+  crumbs: Crumb[];
+  social?: { src: ImageMetadata; alt: string };
+  treatment?: Treatment;
+  notFound?: boolean;
+}
+const { seo, locale, alternates, crumbs, social, treatment, notFound } = Astro.props;
+const origin = Astro.site!;
+const canonical = new URL(alternates[locale], origin);
+const ogPhoto = social ?? getPage(locale, 'home').data.hero;
+const shareRatio = 1200 / 630;
+const shareWidth = Math.min(1200, ogPhoto.src.width, Math.floor(ogPhoto.src.height * shareRatio));
+const image = await getImage({ src: ogPhoto.src, width: shareWidth, height: Math.round(shareWidth / shareRatio), fit: 'cover', format: 'jpeg', quality: 80 });
+const socialImage = new URL(image.src, origin);
+const json = notFound ? undefined : structuredData(origin, locale, crumbs, treatment);
+const ogLocales = { ca: 'ca_ES', es: 'es_ES' };
+const verification = import.meta.env.GOOGLE_SITE_VERIFICATION;
+---
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{seo.title}</title>
+<meta name="description" content={seo.description} />
+{(!launch || notFound) && <meta name="robots" content="noindex, follow" />}
+{verification && launch && <meta name="google-site-verification" content={verification} />}
+{!notFound && <>
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="ca" href={new URL(alternates.ca, origin)} />
+  <link rel="alternate" hreflang="es" href={new URL(alternates.es, origin)} />
+  <link rel="alternate" hreflang="x-default" href={new URL(alternates.ca, origin)} />
+</>}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={business.name} />
+<meta property="og:title" content={seo.title} />
+<meta property="og:description" content={seo.description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={ogLocales[locale]} />
+<meta property="og:locale:alternate" content={ogLocales[locale === 'ca' ? 'es' : 'ca']} />
+<meta property="og:image" content={socialImage} />
+<meta property="og:image:alt" content={ogPhoto.alt} />
+<meta property="og:image:width" content={image.attributes.width} />
+<meta property="og:image:height" content={image.attributes.height} />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+{json && <script type="application/ld+json" set:html={json} is:inline />}

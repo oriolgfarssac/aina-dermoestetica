@@ -1,0 +1,25 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Page from '../layouts/Page.astro';
+import Treatment from '../layouts/Treatment.astro';
+import { locales } from '../config/site';
+import { getPage, pageUrl, standardPages, servicesFor, treatmentUrl, type Treatment as Item } from '../utils/content';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { page?: CollectionEntry<'pages'>; item?: Item }
+
+export const getStaticPaths = (() => {
+  const params = (url: string) => ({ path: url.replace(/^\/|\/$/g, '') });
+  return locales.flatMap((locale) => [
+    ...standardPages.filter((type) => !(type === 'home' && locale === 'ca')).map((type) => ({
+      params: params(pageUrl(locale, type)), props: { page: getPage(locale, type) },
+    })),
+    ...servicesFor(locale).map((item) => ({ params: params(treatmentUrl(item)), props: { item } })),
+    ...(locale === 'es' ? [{ params: params(pageUrl(locale, '404')), props: { page: getPage(locale, '404') } }] : []),
+  ]);
+}) satisfies GetStaticPaths;
+
+const { page, item } = Astro.props as Props;
+---
+{page && <Page {page} />}
+{item && <Treatment {item} />}

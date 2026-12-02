@@ -1,0 +1,9 @@
+---
+import { languageNames, locales, type Locale } from '../config/site';
+interface Props { locale: Locale; alternates: Record<Locale, string>; label: string }
+const { locale, alternates, label } = Astro.props;
+---
+<nav class="languages" aria-label={label}>
+  {locales.map((language) => <a href={alternates[language]} hreflang={language} lang={language}
+    aria-label={`${language.toUpperCase()} · ${languageNames[language]}`} aria-current={language === locale ? 'page' : undefined}>{language.toUpperCase()}</a>)}
+</nav>

@@ -1,0 +1,12 @@
+---
+import { getNav, pageUrl } from '../utils/content';
+import type { Locale } from '../config/site';
+interface Props { locale: Locale; content: { title: string; description: string } }
+const { locale, content } = Astro.props;
+---
+<section class="appointment">
+  <div class="shell appointment-layout">
+    <div><h2>{content.title}</h2><p>{content.description}</p></div>
+    <a class="button button-light" href={pageUrl(locale, 'booking')}>{getNav(locale).booking}</a>
+  </div>
+</section>

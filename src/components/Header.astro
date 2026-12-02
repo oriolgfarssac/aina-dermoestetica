@@ -1,0 +1,33 @@
+---
+import Brand from './Brand.astro';
+import Language from './Language.astro';
+import { pageUrl, getNav, type StandardPage } from '../utils/content';
+import type { Locale } from '../config/site';
+interface Props { locale: Locale; alternates: Record<Locale, string>; current: StandardPage | '404' }
+const { locale, alternates, current } = Astro.props;
+const copy = getNav(locale);
+const links = ['treatments', 'about', 'contact'] as const;
+---
+<a class="skip" href="#main" tabindex="0">{copy.skip}</a>
+<header class="site-header">
+  <div class="shell header-layout">
+    <Brand locale={locale} />
+    <nav class="main-nav" aria-label={copy.navigation}>
+      {links.map((key) => <a href={pageUrl(locale, key)} aria-current={current === key ? 'page' : undefined}>{copy[key]}</a>)}
+    </nav>
+    <div class="header-actions">
+      <div class="header-language"><Language {locale} {alternates} label={copy.language} /></div>
+      <a class="button button-dark header-book" href={pageUrl(locale, 'booking')}>{copy.booking}</a>
+      <details class="mobile-menu">
+        <summary>{copy.menu}<span aria-hidden="true"></span></summary>
+        <div class="mobile-panel">
+          <nav aria-label={copy.navigation}>
+            {links.map((key) => <a href={pageUrl(locale, key)} tabindex="0" aria-current={current === key ? 'page' : undefined}>{copy[key]}</a>)}
+            <a href={pageUrl(locale, 'booking')} tabindex="0" aria-current={current === 'booking' ? 'page' : undefined}>{copy.booking}</a>
+          </nav>
+          <Language {locale} {alternates} label={copy.language} />
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

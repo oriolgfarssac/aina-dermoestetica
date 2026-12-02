@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.tooling/
+.npm-cache/
+.env
+.env.*
+!.env.example
+.lighthouseci/
+playwright-report/
+test-results/
+qa/screenshots/
+qa/lighthouse/

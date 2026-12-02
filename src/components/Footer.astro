@@ -1,0 +1,41 @@
+---
+import Brand from './Brand.astro';
+import Language from './Language.astro';
+import { getNav, pageUrl, business } from '../utils/content';
+import { launch, labels, type Locale } from '../config/site';
+interface Props { locale: Locale; alternates: Record<Locale, string> }
+const { locale, alternates } = Astro.props;
+const copy = getNav(locale);
+const address = business.postalAddress;
+const { weekday } = labels(locale);
+const links = ['treatments', 'about', 'booking', 'contact'] as const;
+---
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-main">
+      <div><Brand {locale} /><p class="mt-4">{copy.strapline}</p></div>
+      <nav class="footer-links" aria-label={copy.footerNavigation}>
+        {links.map((key) => <a href={pageUrl(locale, key)}>{copy[key]}</a>)}
+      </nav>
+      <div class="footer-links">
+        <a href={business.instagram}>{copy.instagram}</a>
+        {launch && business.whatsapp && <a href={`https://wa.me/${business.whatsapp}`}>{copy.whatsapp}</a>}
+        {business.email && <a href={`mailto:${business.email}`}>{business.email}</a>}
+        {business.phone && <a href={`tel:${business.phone}`}>{business.phone}</a>}
+        {address && <address>{address.street}<br />{address.postalCode} {address.locality}</address>}
+      </div>
+      <div>
+        <p class="mb-2 font-semibold">{copy.openingHours}</p>
+        {business.hours.length ? <ul>{business.hours.map(({ day, start, end }) => <li class="capitalize">{weekday(day)} · {start}–{end}</li>)}</ul> : <p>{copy.upcoming}</p>}
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© {new Date().getUTCFullYear()} {business.name}</p>
+      <div class="legal-links">
+        <a href={pageUrl(locale, 'privacy')}>{copy.privacy}</a>
+        <a href={pageUrl(locale, 'legal')}>{copy.legal}</a>
+      </div>
+      <Language {locale} {alternates} label={copy.language} />
+    </div>
+  </div>
+</footer>
