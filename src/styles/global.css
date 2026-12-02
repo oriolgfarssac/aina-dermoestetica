@@ -31,6 +31,9 @@
   --color-sage: #56604b;
   --color-muted: #565a50;
   --color-line: #cac9bb;
+  --color-rose-cream: #f3e5e1;
+  --color-rose-line: #cba7a6;
+  --color-rose-ink: #78454c;
   --color-white: #fffdf7;
   --color-error: #912d23;
   --font-sans: 'DM Sans Variable', 'DM Sans Fallback', system-ui, sans-serif;
@@ -116,11 +119,16 @@
   .section-heading p { @apply max-w-[42ch] text-muted; }
   .treatment-grid { @apply grid gap-x-6 gap-y-10; }
   .treatment-card { @apply min-w-0 border-t border-line pt-4; }
+  .treatment-category { @apply flex items-center gap-3; }
+  .treatment-icon { @apply grid size-10 shrink-0 place-items-center rounded-full border border-line text-sage; }
   .treatment-card h3 { @apply mt-2 mb-2; font-size: clamp(2rem, 3.2vw, 2.85rem); line-height: 1.03; overflow-wrap: anywhere; }
   .treatment-card p:not(.kicker) { @apply text-muted; }
   .card-meta { @apply mt-4 flex justify-between gap-3 border-y border-line py-2 text-sm; }
   .card-links { @apply flex flex-wrap gap-x-5 text-sm; }
   .featured-treatments .treatment-card, .catalogue .treatment-card { @apply bg-cream p-6; }
+  .treatment-card[data-category='fillers'] { @apply border-rose-line bg-rose-cream p-6; }
+  .treatment-card[data-category='fillers'] :is(.treatment-icon, .kicker) { @apply text-rose-ink; }
+  .treatment-card[data-category='fillers'] :is(.treatment-icon, .card-meta) { @apply border-rose-line; }
   .about-band { @apply bg-cream; }
   .editorial-split { @apply grid items-center gap-9; }
   .about-band .editorial-split { padding-block: clamp(2.5rem, 6vw, 5.25rem); }
@@ -167,8 +175,11 @@
   .category-nav { @apply mt-7 flex flex-wrap gap-2 border-b border-line pb-4; }
   .category-nav a { @apply inline-flex min-h-11 items-center border border-line px-3 py-2 text-sm font-semibold; }
   .category-nav a:hover { @apply bg-cream; }
+  .category-nav a[href='#categoria-fillers'] { @apply border-rose-line text-rose-ink; }
+  .category-nav a[href='#categoria-fillers']:hover { @apply bg-rose-cream; }
   .catalogue-category { @apply mt-10; }
   .catalogue-category h2 { @apply mb-5 scroll-mt-4; font-size: clamp(2.15rem, 4vw, 3.65rem); }
+  #categoria-fillers { @apply text-rose-ink; }
   .catalogue-category + .catalogue-category { @apply border-t border-line pt-6 sm:pt-8; }
   .credentials { @apply mb-7 list-disc space-y-2 pl-5; }
   .contact-grid { @apply mt-10 grid gap-6; }

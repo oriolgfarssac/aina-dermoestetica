@@ -14,7 +14,7 @@ const official = [
   ['pomuls', 'pomulos', 250],
   ['mento', 'menton', 250],
   ['marcacio-mandibular', 'marcacion-mandibular', 250],
-  ['solcs-nasogenians-codi-de-barres', 'surcos-nasogenianos-codigo-de-barras', 200],
+  ['solcs-nasogenians', 'surcos-nasogenianos-codigo-de-barras', 200],
 ] as const;
 const offers = new Map(official.flatMap(([ca, es, price]) => {
   const expected = { price, ca: `/tractaments/${ca}/`, es: `/es/tratamientos/${es}/` };

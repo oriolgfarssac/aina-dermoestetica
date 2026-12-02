@@ -1,4 +1,5 @@
 ---
+import TreatmentIcon from './TreatmentIcon.astro';
 import { bookingUrl, getNav, treatmentUrl, type Treatment } from '../utils/content';
 import { labels } from '../config/site';
 interface Props { item: Treatment; booking?: boolean }
@@ -8,7 +9,10 @@ const copy = getNav(data.locale);
 const { money } = labels(data.locale);
 ---
 <article class="treatment-card" data-category={service.category}>
-  <p class="kicker">{data.category}</p>
+  <div class="treatment-category">
+    <TreatmentIcon treatment={data.treatment} />
+    <p class="kicker">{data.category}</p>
+  </div>
   <h3><a href={treatmentUrl(item)}>{data.name}</a></h3>
   <p>{data.intro}</p>
   <div class="card-meta">
