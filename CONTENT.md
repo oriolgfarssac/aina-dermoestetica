@@ -24,7 +24,7 @@ The homepage sections come from `home.md`. Common navigation, footer, treatment-
 
 Put images in `src/assets/images/`. A photo setting uses a source path relative to the Markdown file and an `alt` description in the visitor’s language. The existing relative paths can be used as a model. Each treatment supports a main `photo` and a list of `gallery` images. Pages may also specify a `social` image. Prefer a wide crop for social cards. Astro builds responsive AVIF and WebP files. Replace the homepage’s `heroCaption` with an accurate credit or remove the field.
 
-The live assets in `src/assets/images/aina/` derive from the supplied photographs. The homepage uses a cropped photograph from the consultation, and the About section uses Aina’s portrait. Deep facial cleansing shows the facial equipment, and microneedling shows the device cartridge. The remaining 11 services have text-only layouts. The crops exclude customers. The original patient photos, procedure close-ups and before-and-after comparisons are kept outside the repository. The treatment poster is the source for the street address and was not used as a web asset.
+The live assets in `src/assets/images/aina/` derive from the supplied photographs. The homepage uses a cropped photograph from the consultation, and the About section uses Aina’s portrait. Treatment cards are text-only. On the detail pages, deep facial cleansing shows the facial equipment and microneedling shows the device cartridge. The crops exclude customers. The original patient photos, procedure close-ups and before-and-after comparisons are kept outside the repository. The treatment poster is the source for the street address and was not used as a web asset.
 
 ## Change business information and booking
 
