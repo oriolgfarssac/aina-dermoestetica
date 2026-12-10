@@ -27,7 +27,12 @@ const galleryLabels = locale === 'ca'
   </div>
 </section>
 <section class="shell section-pad">
-  <div class="section-heading"><h2>{data.values.title}</h2><p>{data.values.description}</p></div>
+  <div class="section-heading">
+    <h2>{data.values.title}</h2>
+    <div class="grid gap-3">
+      {data.values.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </div>
   <dl class="values-list">{data.values.items.map(({ title, description }) => <div><dt>{title}</dt><dd>{description}</dd></div>)}</dl>
 </section>
 <section class="about-band">

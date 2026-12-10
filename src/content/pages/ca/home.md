@@ -34,14 +34,16 @@ gallery:
     - src: ../../../assets/images/aina/cartutx-microneedling.webp
       alt: Detall del cartutx de microneedling
 values:
-  title: La meva manera de cuidar
-  description: Una bona primera visita comença amb una conversa.
+  title: Cuidar la pell, respectar la teva essència.
+  paragraphs:
+    - Cada pell és única. Cada persona, també.
+    - Entenc la infermeria dermoestètica com una manera de cuidar, millorar i potenciar la bellesa natural, sempre respectant l’essència de cada persona. El meu objectiu és oferir-te una experiència personalitzada, basada en l’escolta, la confiança i uns resultats naturals.
   items:
     - title: Escolta
-      description: Parlem de la teva rutina i de què t’agradaria millorar.
-    - title: Atenció personal
-      description: Adaptem els passos del tractament a la teva pell i a les teves preferències.
-    - title: Claredat
-      description: Pots consultar el preu de cada tractament abans de demanar cita.
+      description: Abans de començar, vull conèixer-te. Escoltar què et preocupa, què necessites i què t’agradaria millorar. Perquè cada tractament comença entenent la persona que tinc al davant.
+    - title: Atenció personalitzada
+      description: No hi ha dues pells iguals, ni dues necessitats iguals. Adapto cada tractament a tu, a la teva pell i als teus objectius, buscant sempre l’equilibri entre salut, bellesa i naturalitat.
+    - title: Confiança i transparència
+      description: Vull que et sentis còmoda i segura en cada pas. T’explicaré les opcions, els beneficis i les expectatives reals de cada tractament, perquè puguis prendre decisions amb tota la informació.
 verified: true
 ---

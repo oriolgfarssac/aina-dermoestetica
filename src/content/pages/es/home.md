@@ -34,14 +34,16 @@ gallery:
     - src: ../../../assets/images/aina/cartutx-microneedling.webp
       alt: Detalle del cartucho de microneedling
 values:
-  title: Mi manera de cuidar
-  description: Una buena primera visita empieza con una conversación.
+  title: Cuidar la piel, respetar tu esencia.
+  paragraphs:
+    - Cada piel es única. Cada persona, también.
+    - Entiendo la enfermería dermoestética como una manera de cuidar, mejorar y potenciar la belleza natural, siempre respetando la esencia de cada persona. Mi objetivo es ofrecerte una experiencia personalizada, basada en la escucha, la confianza y unos resultados naturales.
   items:
     - title: Escucha
-      description: Hablamos de tu rutina y de lo que te gustaría mejorar.
-    - title: Atención personal
-      description: Adaptamos los pasos del tratamiento a tu piel y a tus preferencias.
-    - title: Claridad
-      description: Puedes consultar el precio de cada tratamiento antes de pedir cita.
+      description: Antes de empezar, quiero conocerte. Escuchar qué te preocupa, qué necesitas y qué te gustaría mejorar. Porque cada tratamiento empieza entendiendo a la persona que tengo delante.
+    - title: Atención personalizada
+      description: No hay dos pieles iguales, ni dos necesidades iguales. Adapto cada tratamiento a ti, a tu piel y a tus objetivos, buscando siempre el equilibrio entre salud, belleza y naturalidad.
+    - title: Confianza y transparencia
+      description: Quiero que te sientas cómoda y segura en cada paso. Te explicaré las opciones, los beneficios y las expectativas reales de cada tratamiento, para que puedas tomar decisiones con toda la información.
 verified: true
 ---

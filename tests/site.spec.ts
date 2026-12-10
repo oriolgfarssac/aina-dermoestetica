@@ -68,24 +68,28 @@ test('homepage gallery follows buttons, keyboard and horizontal scrolling', asyn
   const counter = gallery.getByRole('status');
   const previous = gallery.getByRole('button', { name: 'Foto anterior' });
   const next = gallery.getByRole('button', { name: 'Foto siguiente' });
+  const total = await track.getByRole('img').count();
+  expect(total).toBeGreaterThanOrEqual(3);
 
-  await expect(counter).toHaveText('Foto 1 de 3');
+  await expect(counter).toHaveText(`Foto 1 de ${total}`);
   await expect(previous).toBeDisabled();
   await next.click();
-  await expect(counter).toHaveText('Foto 2 de 3');
+  await expect(counter).toHaveText(`Foto 2 de ${total}`);
   await track.press('ArrowRight');
-  await expect(counter).toHaveText('Foto 3 de 3');
+  await expect(counter).toHaveText(`Foto 3 de ${total}`);
+  await track.evaluate((element) => { element.scrollLeft = element.scrollWidth - element.clientWidth; });
+  await expect(counter).toHaveText(`Foto ${total} de ${total}`);
   await expect(next).toBeDisabled();
   await track.evaluate((element) => { element.scrollLeft = element.clientWidth; });
-  await expect(counter).toHaveText('Foto 2 de 3');
+  await expect(counter).toHaveText(`Foto 2 de ${total}`);
   await previous.click();
-  await expect(counter).toHaveText('Foto 1 de 3');
+  await expect(counter).toHaveText(`Foto 1 de ${total}`);
 });
 
 test('homepage shows the portrait before the approach and consultation photo in both languages', async ({ page }) => {
   for (const [path, portrait, approach, about, consultation] of [
-    ['/', /Retrat .*bata blanca/, 'La meva manera de cuidar', 'Hola, soc l’Aina.', /mascareta i guants blaus/],
-    ['/es/', /Retrato .*bata blanca/, 'Mi manera de cuidar', 'Hola, soy Aina.', /mascarilla y guantes azules/],
+    ['/', /Retrat .*bata blanca/, 'Cuidar la pell, respectar la teva essència.', 'Hola, soc l’Aina.', /mascareta i guants blaus/],
+    ['/es/', /Retrato .*bata blanca/, 'Cuidar la piel, respetar tu esencia.', 'Hola, soy Aina.', /mascarilla y guantes azules/],
   ] as const) {
     await page.goto(path);
     await expect(page.locator('.hero').getByRole('img')).toHaveAttribute('alt', portrait);
