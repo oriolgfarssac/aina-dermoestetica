@@ -27,12 +27,14 @@ hero:
 gallery:
   title: Galería
   photos:
-    - src: ../../../assets/images/aina/aina-a-la-consulta.webp
-      alt: Aina con un cuenco de vidrio en la consulta
-    - src: ../../../assets/images/aina/equip-neteja-facial.webp
-      alt: Equipo de limpieza facial con aplicadores y depósitos
-    - src: ../../../assets/images/aina/cartutx-microneedling.webp
-      alt: Detalle del cartucho de microneedling
+    - src: ../../../assets/images/aina/neteja.jpeg
+      alt: Neteja1
+    - src: ../../../assets/images/aina/llavis1.jpeg
+      alt: Llavis1
+    - src: ../../../assets/images/aina/llavis2.jpeg
+      alt: Llavis2
+    - src: ../../../assets/images/aina/llavis3.jpeg
+      alt: Llavis3
 values:
   title: Cuidar la piel, respetar tu esencia.
   paragraphs:

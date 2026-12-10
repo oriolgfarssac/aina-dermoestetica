@@ -27,12 +27,14 @@ hero:
 gallery:
   title: Galeria
   photos:
-    - src: ../../../assets/images/aina/aina-a-la-consulta.webp
-      alt: L’Aina amb un bol de vidre a la consulta
-    - src: ../../../assets/images/aina/equip-neteja-facial.webp
-      alt: Equip de neteja facial amb aplicadors i dipòsits
-    - src: ../../../assets/images/aina/cartutx-microneedling.webp
-      alt: Detall del cartutx de microneedling
+    - src: ../../../assets/images/aina/neteja.jpeg
+      alt: Neteja1
+    - src: ../../../assets/images/aina/llavis1.jpeg
+      alt: Llavis1
+    - src: ../../../assets/images/aina/llavis2.jpeg
+      alt: Llavis2
+    - src: ../../../assets/images/aina/llavis3.jpeg
+      alt: Llavis3
 values:
   title: Cuidar la pell, respectar la teva essència.
   paragraphs:
