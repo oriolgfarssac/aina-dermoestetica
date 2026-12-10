@@ -60,30 +60,28 @@ test('native mobile menu is keyboard operable', async ({ page }) => {
   await expect(page).toHaveURL('/tractaments/');
 });
 
-test('homepage gallery follows buttons, keyboard and horizontal scrolling', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test('homepage gallery shows four square photos and scrolls on mobile without buttons', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/es/');
   const gallery = page.getByRole('region', { name: 'Galería' });
   const track = gallery.getByRole('group');
-  const counter = gallery.getByRole('status');
-  const previous = gallery.getByRole('button', { name: 'Foto anterior' });
-  const next = gallery.getByRole('button', { name: 'Foto siguiente' });
-  const total = await track.getByRole('img').count();
-  expect(total).toBeGreaterThanOrEqual(3);
+  const photos = track.getByRole('img');
+  await expect(photos).toHaveCount(4);
+  await expect(gallery.getByRole('button')).toHaveCount(0);
+  expect(await track.evaluate((element) => element.scrollWidth)).toBe(await track.evaluate((element) => element.clientWidth));
 
-  await expect(counter).toHaveText(`Foto 1 de ${total}`);
-  await expect(previous).toBeDisabled();
-  await next.click();
-  await expect(counter).toHaveText(`Foto 2 de ${total}`);
+  for (const width of [390, 844, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const photo of await photos.all()) {
+      const { width: size, height } = (await photo.boundingBox())!;
+      expect(height).toBeCloseTo(size);
+      expect(height).toBeLessThanOrEqual(450);
+    }
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
   await track.press('ArrowRight');
-  await expect(counter).toHaveText(`Foto 3 de ${total}`);
-  await track.evaluate((element) => { element.scrollLeft = element.scrollWidth - element.clientWidth; });
-  await expect(counter).toHaveText(`Foto ${total} de ${total}`);
-  await expect(next).toBeDisabled();
-  await track.evaluate((element) => { element.scrollLeft = element.clientWidth; });
-  await expect(counter).toHaveText(`Foto 2 de ${total}`);
-  await previous.click();
-  await expect(counter).toHaveText(`Foto 1 de ${total}`);
+  await expect.poll(() => track.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
 });
 
 test('homepage shows the portrait before the approach and consultation photo in both languages', async ({ page }) => {

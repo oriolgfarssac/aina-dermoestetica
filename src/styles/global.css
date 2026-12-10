@@ -161,6 +161,7 @@
   .page-intro { @apply min-w-0; }
   .page-intro h1 { @apply mt-3 mb-5; overflow-wrap: break-word; }
   .page-intro > p:not(.kicker) { @apply max-w-[47ch] text-muted; font-size: clamp(1rem, 1.6vw, 1.2rem); }
+  .about-bio { @apply grid max-w-[52ch] gap-3 text-muted; }
   .catalogue, .contact-page, .legal-page, .not-found, .about-page, .detail-hero, .booking-layout {
     padding-top: clamp(1rem, 4.5vw, 3.75rem);
     padding-bottom: clamp(3.75rem, 8vw, 7.5rem);
@@ -198,18 +199,16 @@
   .gallery { @apply py-12; }
   .gallery-grid { @apply mt-5 grid gap-5; }
   .gallery-grid img { @apply aspect-[4/3] object-cover; }
-  .home-gallery { max-width: 52rem; }
   .gallery-track {
-    @apply mt-5 flex overflow-x-auto;
+    @apply mt-5 flex gap-4 overflow-x-auto;
     scroll-snap-type: x mandatory;
   }
-  .home-gallery:has(.gallery-controls:not([hidden])) .gallery-track { scrollbar-width: none; }
-  .gallery-track > picture { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
-  .gallery-track img { @apply aspect-[4/3] object-cover; }
-  .gallery-controls { @apply mt-4 flex items-center justify-center gap-5 text-sm text-muted; }
-  .gallery-arrow { @apply grid size-11 place-items-center border border-line text-xl text-ink; }
-  .gallery-arrow:not([aria-disabled='true']):hover { @apply bg-cream; }
-  .gallery-arrow[aria-disabled='true'] { @apply cursor-default opacity-50; }
+  .gallery-track > picture {
+    @apply aspect-square min-w-0 bg-cream;
+    flex: 0 0 min(82%, 450px);
+    scroll-snap-align: start;
+  }
+  .gallery-track img { @apply h-full object-contain; }
   [data-day-list] button[aria-pressed='true'] { @apply bg-olive text-paper; }
   .faq { @apply grid gap-6; }
   .faq details { @apply border-t border-line; }
@@ -274,6 +273,7 @@
 }
 
 @media (min-width: 900px) {
+  .gallery-track > picture { flex-basis: calc((100% - 3rem) / 4); }
   .header-layout { display: grid; grid-template-columns: 1fr auto 1fr; min-height: 5.25rem; }
   .main-nav { display: flex; gap: clamp(1.1rem, 3.3vw, 3rem); }
   .header-language { display: block; }
