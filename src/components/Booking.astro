@@ -1,11 +1,18 @@
 ---
 import { bookingNumber, business, getNav, groupedServices, pageUrl, servicesFor, whatsappUrl, type PageData } from '../utils/content';
 import { labels, regionalLocales } from '../config/site';
+import availabilityFile from '../content/shared/availability.json';
+import { validDate } from '../utils/booking';
 interface Props { data: PageData<'booking'> }
 const { data } = Astro.props;
 const { locale, form } = data;
 const nav = getNav(locale);
 const { money } = labels(locale);
+const availability: unknown = availabilityFile;
+if (availability !== null && (!Array.isArray(availability)
+  || availability.some((date: unknown) => typeof date !== 'string' || !validDate(date, '0001-01-01', '9999-12-31')))) {
+  throw new Error('Availability must be null or a list of dates in YYYY-MM-DD format.');
+}
 const available = servicesFor(locale).filter(({ service }) => service.available);
 const groups = groupedServices(available);
 const treatments = available.map(({ data, service }) => ({
@@ -14,6 +21,7 @@ const treatments = available.map(({ data, service }) => ({
 const config = {
   treatments, form, locale: regionalLocales[locale], timezone: business.timezone,
   hours: business.hours,
+  dates: availability,
   number: bookingNumber,
   step: business.slotMinutes, advance: business.advanceDays,
 };
@@ -38,6 +46,11 @@ const config = {
             <p class="field-error" id="booking-treatment-error" hidden>{form.treatmentError}</p>
             <p id="booking-service-meta" class="service-meta" aria-live="polite"></p>
           </div>
+          {availability !== null && <div class="field" data-available-days>
+            <p class="font-semibold">{data.calendarLabel}</p>
+            <div class="flex flex-wrap gap-2" data-day-list></div>
+            <p hidden data-no-days>{data.noAvailableDays}</p>
+          </div>}
           <div class="booking-datetime">
             <div class="field">
               <label for="booking-date">{form.date}</label>
@@ -84,7 +97,7 @@ const config = {
     type Config = {
       treatments: { id: string; name: string; duration?: number; price: string }[];
       form: PageData<'booking'>['form']; locale: string; timezone: string;
-      hours: Hours; number?: string; step: number; advance: number;
+      hours: Hours; dates: string[] | null; number?: string; step: number; advance: number;
     };
     const config: Config = JSON.parse(wrapper.dataset.config!);
     const { form, timezone, locale, step, advance, number, hours } = config;
@@ -98,6 +111,9 @@ const config = {
     const selected = () => config.treatments.find(({ id }) => id === treatment.value);
     const meta = formElement.querySelector('#booking-service-meta')!;
     const empty = formElement.querySelector('#booking-no-times')!;
+    const dateList = formElement.querySelector('[data-day-list]');
+    const validSelection = () => validDate(date.value, date.min, date.max)
+      && (config.dates === null || config.dates.includes(date.value));
 
     function updateRange() {
       date.min = localClock(timezone).date;
@@ -107,7 +123,10 @@ const config = {
     function updateTimes() {
       updateRange();
       const service = selected();
-      const isValid = validDate(date.value, date.min, date.max);
+      const isValid = validSelection();
+      for (const button of dateList?.querySelectorAll<HTMLButtonElement>('button') ?? []) {
+        button.setAttribute('aria-pressed', String(button.value === date.value));
+      }
       time.disabled = !isValid || !service;
       if (time instanceof HTMLSelectElement) {
         const previous = time.value;
@@ -132,6 +151,23 @@ const config = {
     const preselected = new URLSearchParams(location.search).get('tractament');
     if (config.treatments.some(({ id }) => id === preselected)) treatment.value = preselected!;
     updateTimes();
+    if (dateList && config.dates) {
+      const days = [...new Set(config.dates)].sort().filter((day) => validDate(day, date.min, date.max));
+      dateList.replaceChildren(...days.map((day) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'button button-outline';
+        button.value = day;
+        button.textContent = dateLabel(day, locale);
+        button.setAttribute('aria-pressed', 'false');
+        button.addEventListener('click', () => {
+          date.value = day;
+          updateDate();
+        });
+        return button;
+      }));
+      formElement.querySelector<HTMLElement>('[data-no-days]')!.hidden = days.length > 0;
+    }
     fieldset.disabled = false;
     for (const field of [treatment, time, name]) {
       field.addEventListener('input', () => error(field, false));
@@ -139,7 +175,7 @@ const config = {
     function updateDate() {
       updateTimes();
       error(time, false);
-      error(date, Boolean(date.value) && !validDate(date.value, date.min, date.max));
+      error(date, Boolean(date.value) && !validSelection());
     }
     date.addEventListener('input', updateDate);
     date.addEventListener('change', updateDate);
@@ -161,7 +197,7 @@ const config = {
       const customer = name.value.trim().replace(/\s+/gu, ' ');
       const issues = [
         [treatment, !service],
-        [date, !validDate(date.value, date.min, date.max) || (time.disabled && Boolean(service))],
+        [date, !validSelection() || (time.disabled && Boolean(service))],
         [time, !time.disabled && !validTime()],
         [name, customer.length < 2 || customer.length > 80],
       ] as const;

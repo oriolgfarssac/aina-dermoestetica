@@ -15,7 +15,7 @@ The homepage sections come from `home.md`. Common navigation, footer, treatment-
 ## Update or add a treatment
 
 1. To change the price or duration, edit the treatment’s single file in `src/content/services/`. Enter `price` as a number in euros. Add `duration` as a whole number in minutes when it has been confirmed. Both languages, the catalogue and the booking form read those values.
-2. To add a treatment, copy a shared service file and rename it with a short ID, for example `facial-suau.md`. Use lowercase letters, numbers and hyphens. Set `order` to a number, `available` to control whether it can be requested, and `featured` to show an available treatment on the homepage.
+2. To add a treatment, copy a shared service file and rename it with a short ID, for example `facial-suau.md`. Use lowercase letters, numbers and hyphens. Set `order` to a number and `available` to control whether it can be requested.
 3. Copy a treatment file in each language folder. In both, set `treatment` to the new shared filename without `.md`. Give each language a clear, unique `slug`, its own name, description and SEO fields. Add a relevant photo or FAQs if available. Write the long description below the second `---`.
 4. The shared `category` is a short category ID. Use the same translated label in every treatment that belongs to that category in a given language.
 5. Rebuild. The catalogue, detail pages, booking list, sitemap and language links update automatically. Booking only lists available treatments. An unavailable treatment stays discoverable with its appointment link removed.
@@ -27,6 +27,8 @@ Put images in `src/assets/images/`. A photo setting uses a source path relative 
 The live assets in `src/assets/images/aina/` derive from the supplied photographs. The homepage uses a cropped photograph from the consultation, and the About section uses Aina’s portrait. Treatment cards are text-only. On the detail pages, deep facial cleansing shows the facial equipment and microneedling shows the device cartridge. The crops exclude customers. The original patient photos, procedure close-ups and before-and-after comparisons are kept outside the repository. The treatment poster is the source for the street address and was not used as a web asset.
 
 ## Change business information and booking
+
+Open `scripts/availability.html` in a browser to choose available dates with the date picker. Load the current `src/content/shared/availability.json` if you want to edit an existing schedule. Download the updated file, replace the shared JSON file, and redeploy. The booking page then accepts requests only for those dates within the existing booking window. Use `[]` to close requests or `null` to accept preferred dates as before. Opening hours still control the times offered when configured.
 
 Open `src/content/shared/business.md`. Add the verified fields under their existing settings, following the [configuration instructions](README.md#appointment-requests). Telephone begins with `+` and supplies the WhatsApp number by default. Override with `whatsapp` only if a separate number is used. Leave `hours: []` to accept a preferred time. A weekday uses 1 for Monday through 7 for Sunday. A split schedule is two lines for the same day. Quote the times, such as `"09:30"`.
 

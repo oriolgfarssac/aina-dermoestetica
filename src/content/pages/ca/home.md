@@ -10,9 +10,6 @@ emphasis: el teu ritme.
 intro: Cura i regeneració facial i reompliments amb àcid hialurònic a Barcelona.
 primary: Explora els tractaments
 secondary: Coneix l’Aina
-featured:
-  title: Tractaments facials
-  description: Neteja facial profunda, microneedling i cura dels llavis. Consulta el preu i els detalls de cada tractament.
 about:
   kicker: SOBRE MI
   title: Hola, soc l’Aina.
@@ -25,8 +22,17 @@ appointment:
   title: Fem lloc per cuidar-te.
   description: Tria un tractament i indica el dia i l’hora que et van bé. L’Aina et confirmarà la disponibilitat.
 hero:
-  src: ../../../assets/images/aina/aina-a-la-consulta.webp
-  alt: L’Aina a la consulta, amb un bol de vidre a la mà
+  src: ../../../assets/images/aina/aina-preparant-tractament.webp
+  alt: L’Aina amb mascareta i guants blaus a la consulta
+gallery:
+  title: Galeria
+  photos:
+    - src: ../../../assets/images/aina/aina-a-la-consulta.webp
+      alt: L’Aina amb un bol de vidre a la consulta
+    - src: ../../../assets/images/aina/equip-neteja-facial.webp
+      alt: Equip de neteja facial amb aplicadors i dipòsits
+    - src: ../../../assets/images/aina/cartutx-microneedling.webp
+      alt: Detall del cartutx de microneedling
 values:
   title: La meva manera de cuidar
   description: Una bona primera visita comença amb una conversa.

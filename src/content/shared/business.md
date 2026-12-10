@@ -1,6 +1,7 @@
 ---
 name: Aina Dermoestètica
 instagram: https://www.instagram.com/aina.dermoestetica/
+email: aina.dermoestetica@gmail.com
 phone: "+34670704229"
 postalAddress:
   street: Carrer de Calàbria, 241

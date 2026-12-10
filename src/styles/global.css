@@ -84,10 +84,7 @@
 
   .site-header { @apply relative z-10 border-b border-line bg-paper; }
   .header-layout { @apply flex min-h-20 items-center justify-between gap-4; }
-  .brand { @apply inline-flex w-fit flex-col items-start justify-center; }
-  .brand span { @apply font-display; font-size: 3.25rem; line-height: .75; letter-spacing: -.05em; }
-  .brand i { color: #647054; font-style: normal; }
-  .brand small { @apply mt-2 text-[.68rem] font-bold uppercase; letter-spacing: .16em; }
+  .brand { @apply inline-flex min-h-11 w-28 items-center; }
   .main-nav, .header-language { @apply hidden; }
   .main-nav a, .languages a { @apply inline-flex min-h-11 items-center; }
   .main-nav a:hover, .main-nav [aria-current], .languages a:hover, .languages [aria-current] {
@@ -125,7 +122,7 @@
   .treatment-card p:not(.kicker) { @apply text-muted; }
   .card-meta { @apply mt-4 flex justify-between gap-3 border-y border-line py-2 text-sm; }
   .card-links { @apply flex flex-wrap gap-x-5 text-sm; }
-  .featured-treatments .treatment-card, .catalogue .treatment-card { @apply bg-cream p-6; }
+  .catalogue .treatment-card { @apply bg-cream p-6; }
   .treatment-card[data-category='fillers'] { @apply border-rose-line bg-rose-cream p-6; }
   .treatment-card[data-category='fillers'] :is(.treatment-icon, .kicker) { @apply text-rose-ink; }
   .treatment-card[data-category='fillers'] :is(.treatment-icon, .card-meta) { @apply border-rose-line; }
@@ -164,7 +161,6 @@
   .page-intro { @apply min-w-0; }
   .page-intro h1 { @apply mt-3 mb-5; overflow-wrap: break-word; }
   .page-intro > p:not(.kicker) { @apply max-w-[47ch] text-muted; font-size: clamp(1rem, 1.6vw, 1.2rem); }
-  .page-intro > .text-link { @apply mt-2; }
   .catalogue, .contact-page, .legal-page, .not-found, .about-page, .detail-hero, .booking-layout {
     padding-top: clamp(1rem, 4.5vw, 3.75rem);
     padding-bottom: clamp(3.75rem, 8vw, 7.5rem);
@@ -202,6 +198,7 @@
   .gallery { @apply py-12; }
   .gallery-grid { @apply mt-5 grid gap-5; }
   .gallery-grid img { @apply aspect-[4/3] object-cover; }
+  [data-day-list] button[aria-pressed='true'] { @apply bg-olive text-paper; }
   .faq { @apply grid gap-6; }
   .faq details { @apply border-t border-line; }
   .faq details:last-child { @apply border-b border-line; }
@@ -275,14 +272,14 @@
 
 @media (min-width: 1000px) {
   .treatment-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .home-gallery .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hero-layout { min-height: min(40rem, 70vw); }
 }
 
 @media (max-width: 360px) {
   .header-layout { gap: .55rem; }
   .header-actions { gap: .25rem; }
-  .brand span { font-size: 2.8rem; }
-  .brand small { letter-spacing: .1em; }
+  .brand { @apply w-24; }
   .header-book { padding-inline: .55rem; }
   .mobile-menu summary { padding-inline: .25rem; }
 }

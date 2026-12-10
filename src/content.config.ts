@@ -17,10 +17,10 @@ const pages = defineCollection({
     const photo = z.object({ src: image(), alt: text });
     const base = z.object({ locale, slug: slug.optional(), seo, kicker: text, title: text, intro: text, verified: z.boolean().default(false), social: photo.optional() });
     return z.discriminatedUnion('type', [
-      base.extend({ type: z.literal('home'), emphasis: text, hero: photo, heroCaption: text.optional(), primary: text, secondary: text, featured: section, about: section.extend({ kicker: text, photo, cta: text }), values: section.extend({ items: z.array(section).min(1) }), appointment: section }),
+      base.extend({ type: z.literal('home'), emphasis: text, hero: photo, heroCaption: text.optional(), primary: text, secondary: text, about: section.extend({ kicker: text, photo, cta: text }), gallery: z.object({ title: text, photos: z.array(photo).min(1) }), values: section.extend({ items: z.array(section).min(1) }), appointment: section }),
       base.extend({ type: z.literal('treatments'), categoriesLabel: text, empty: text }),
       base.extend({ type: z.literal('about'), photo, philosophy: section, values: z.array(section).min(1), credentials: z.array(text).default([]), appointment: section }),
-      base.extend({ type: z.literal('booking'), form: z.object({ treatment: text, chooseTreatment: text, date: text, time: text, chooseTime: text, name: text, review: text, reviewTitle: text, amend: text, send: text, deliveryPending: text, noTimes: text, noTreatments: text, duration: text, price: text, confirmation: text, privacy: text, dateError: text, timeError: text, treatmentError: text, nameError: text, javascript: text, greeting: text, request: text, availability: text, closing: text }) }),
+      base.extend({ type: z.literal('booking'), calendarLabel: text, noAvailableDays: text, form: z.object({ treatment: text, chooseTreatment: text, date: text, time: text, chooseTime: text, name: text, review: text, reviewTitle: text, amend: text, send: text, deliveryPending: text, noTimes: text, noTreatments: text, duration: text, price: text, confirmation: text, privacy: text, dateError: text, timeError: text, treatmentError: text, nameError: text, javascript: text, greeting: text, request: text, availability: text, closing: text }) }),
       base.extend({ type: z.literal('contact'), channels: text, location: text, hours: text, pendingLocation: text, pendingHours: text, directions: text, appointment: section }),
       base.extend({ type: z.literal('legal') }),
       base.extend({ type: z.literal('privacy') }),
@@ -46,7 +46,7 @@ const services = defineCollection({
   loader: glob({ base: './src/content/services', pattern: '*.md' }),
   schema: z.object({
     category: slug, price: z.number().nonnegative().multipleOf(0.01), duration: z.number().int().positive().optional(),
-    order: z.number().int(), available: z.boolean(), featured: z.boolean(), verified: z.boolean(),
+    order: z.number().int(), available: z.boolean(), verified: z.boolean(),
   }),
 });
 

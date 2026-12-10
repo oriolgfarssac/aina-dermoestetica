@@ -7,6 +7,8 @@ seo:
 kicker: SOLICITUD DE CITA
 title: Pide cita
 intro: Elige un tratamiento y propón un día y una hora. Aina te confirmará la disponibilidad por WhatsApp.
+calendarLabel: Días disponibles
+noAvailableDays: Ahora mismo no hay días disponibles para pedir cita.
 form:
   treatment: Tratamiento
   chooseTreatment: Elige un tratamiento

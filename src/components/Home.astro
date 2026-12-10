@@ -1,12 +1,10 @@
 ---
 import Photo from './Photo.astro';
 import Appointment from './Appointment.astro';
-import TreatmentCard from './TreatmentCard.astro';
-import { pageUrl, servicesFor, type PageData } from '../utils/content';
+import { pageUrl, type PageData } from '../utils/content';
 interface Props { data: PageData<'home'> }
 const { data } = Astro.props;
 const { locale } = data;
-const featured = servicesFor(locale).filter(({ service }) => service.featured && service.available);
 ---
 <section class="hero">
   <div class="shell hero-layout">
@@ -25,12 +23,6 @@ const featured = servicesFor(locale).filter(({ service }) => service.featured &&
     </figure>
   </div>
 </section>
-{featured.length > 0 && <section class="shell section-pad featured-treatments">
-  <div class="section-heading">
-    <h2>{data.featured.title}</h2><p>{data.featured.description}</p>
-  </div>
-  <div class="treatment-grid">{featured.map((item) => <TreatmentCard {item} />)}</div>
-</section>}
 <section class="about-band">
   <div class="shell editorial-split">
     <figure><Photo photo={data.about.photo} ratio={1.13} sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 767px) calc(100vw - 64px), 568px" /></figure>
@@ -44,5 +36,11 @@ const featured = servicesFor(locale).filter(({ service }) => service.featured &&
 <section class="shell section-pad">
   <div class="section-heading"><h2>{data.values.title}</h2><p>{data.values.description}</p></div>
   <dl class="values-list">{data.values.items.map(({ title, description }) => <div><dt>{title}</dt><dd>{description}</dd></div>)}</dl>
+</section>
+<section class="shell gallery home-gallery">
+  <h2>{data.gallery.title}</h2>
+  <div class="gallery-grid">
+    {data.gallery.photos.map((photo) => <Photo {photo} ratio={4 / 3} sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 999px) 46vw, 394px" />)}
+  </div>
 </section>
 <Appointment {locale} content={data.appointment} />

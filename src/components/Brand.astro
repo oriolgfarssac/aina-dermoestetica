@@ -1,11 +1,10 @@
 ---
 import { business, pageUrl } from '../utils/content';
+import logo from '../assets/images/aina/amm-logo.webp';
 import type { Locale } from '../config/site';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
-const [first, ...rest] = business.name.split(' ');
 ---
 <a class="brand" href={pageUrl(locale, 'home')} aria-label={business.name}>
-  <span>{first}<i aria-hidden="true">.</i></span>
-  <small>{rest.join(' ')}</small>
+  <img src={logo.src} width={logo.width} height={logo.height} alt="" />
 </a>

@@ -10,9 +10,6 @@ emphasis: a tu ritmo.
 intro: Cuidado y regeneración facial y rellenos con ácido hialurónico en Barcelona.
 primary: Explora los tratamientos
 secondary: Conoce a Aina
-featured:
-  title: Tratamientos faciales
-  description: Limpieza facial profunda, microneedling y cuidado de los labios. Consulta el precio y los detalles de cada tratamiento.
 about:
   kicker: SOBRE MÍ
   title: Hola, soy Aina.
@@ -25,8 +22,17 @@ appointment:
   title: Hagamos tiempo para cuidarte.
   description: Elige un tratamiento e indica el día y la hora que te vienen bien. Aina te confirmará la disponibilidad.
 hero:
-  src: ../../../assets/images/aina/aina-a-la-consulta.webp
-  alt: Aina en la consulta, con un cuenco de vidrio en la mano
+  src: ../../../assets/images/aina/aina-preparant-tractament.webp
+  alt: Aina con mascarilla y guantes azules en la consulta
+gallery:
+  title: Galería
+  photos:
+    - src: ../../../assets/images/aina/aina-a-la-consulta.webp
+      alt: Aina con un cuenco de vidrio en la consulta
+    - src: ../../../assets/images/aina/equip-neteja-facial.webp
+      alt: Equipo de limpieza facial con aplicadores y depósitos
+    - src: ../../../assets/images/aina/cartutx-microneedling.webp
+      alt: Detalle del cartucho de microneedling
 values:
   title: Mi manera de cuidar
   description: Una buena primera visita empieza con una conversación.

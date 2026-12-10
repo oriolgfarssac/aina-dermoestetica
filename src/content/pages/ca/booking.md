@@ -7,6 +7,8 @@ seo:
 kicker: SOL·LICITUD DE CITA
 title: Demana cita
 intro: Tria un tractament i proposa un dia i una hora. L’Aina et confirmarà la disponibilitat per WhatsApp.
+calendarLabel: Dies disponibles
+noAvailableDays: Ara mateix no hi ha dies disponibles per demanar cita.
 form:
   treatment: Tractament
   chooseTreatment: Tria un tractament
