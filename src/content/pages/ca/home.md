@@ -7,7 +7,7 @@ seo:
 kicker: INFERMERA DERMOESTÈTICA
 title: La teva pell,
 emphasis: el teu ritme.
-intro: Cura de la teva pell amb evidencia cientifica.
+intro: Cura de la teva pell amb evidència cientifica.
 primary: Explora els tractaments
 secondary: Coneix l’Aina
 about:
