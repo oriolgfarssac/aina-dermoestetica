@@ -5,6 +5,9 @@ import { pageUrl, type PageData } from '../utils/content';
 interface Props { data: PageData<'home'> }
 const { data } = Astro.props;
 const { locale } = data;
+const galleryLabels = locale === 'ca'
+  ? { previous: 'Foto anterior', next: 'Foto següent', count: 'Foto {current} de {total}' }
+  : { previous: 'Foto anterior', next: 'Foto siguiente', count: 'Foto {current} de {total}' };
 ---
 <section class="hero">
   <div class="shell hero-layout">
@@ -23,6 +26,10 @@ const { locale } = data;
     </figure>
   </div>
 </section>
+<section class="shell section-pad">
+  <div class="section-heading"><h2>{data.values.title}</h2><p>{data.values.description}</p></div>
+  <dl class="values-list">{data.values.items.map(({ title, description }) => <div><dt>{title}</dt><dd>{description}</dd></div>)}</dl>
+</section>
 <section class="about-band">
   <div class="shell editorial-split">
     <figure><Photo photo={data.about.photo} ratio={1.13} sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 767px) calc(100vw - 64px), 568px" /></figure>
@@ -33,14 +40,55 @@ const { locale } = data;
     </div>
   </div>
 </section>
-<section class="shell section-pad">
-  <div class="section-heading"><h2>{data.values.title}</h2><p>{data.values.description}</p></div>
-  <dl class="values-list">{data.values.items.map(({ title, description }) => <div><dt>{title}</dt><dd>{description}</dd></div>)}</dl>
-</section>
-<section class="shell gallery home-gallery">
-  <h2>{data.gallery.title}</h2>
-  <div class="gallery-grid">
-    {data.gallery.photos.map((photo) => <Photo {photo} ratio={4 / 3} sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 999px) 46vw, 394px" />)}
+<section class="shell gallery home-gallery" aria-labelledby="gallery-title">
+  <h2 id="gallery-title">{data.gallery.title}</h2>
+  <div id="gallery-photos" class="gallery-track" role="group" aria-labelledby="gallery-title" tabindex="0">
+    {data.gallery.photos.map((photo) => (
+      <Photo {photo} ratio={4 / 3} sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 895px) calc(100vw - 64px), 832px" />
+    ))}
+  </div>
+  <div class="gallery-controls" hidden>
+    <button type="button" class="gallery-arrow" aria-label={galleryLabels.previous} aria-controls="gallery-photos" aria-disabled="true">←</button>
+    <span role="status" data-gallery-count={galleryLabels.count}>
+      {galleryLabels.count.replace('{current}', '1').replace('{total}', String(data.gallery.photos.length))}
+    </span>
+    <button type="button" class="gallery-arrow" aria-label={galleryLabels.next} aria-controls="gallery-photos">→</button>
   </div>
 </section>
 <Appointment {locale} content={data.appointment} />
+
+<script>
+  const track = document.querySelector<HTMLElement>('#gallery-photos');
+  const controls = document.querySelector<HTMLElement>('.gallery-controls');
+  const counter = controls?.querySelector<HTMLElement>('[data-gallery-count]');
+  const [previous, next] = controls?.querySelectorAll('button') ?? [];
+
+  if (track && controls && counter && previous && next && track.children.length > 1) {
+    const total = track.children.length;
+    const countLabel = counter.dataset.galleryCount ?? '';
+    const currentSlide = () => Math.round(track.scrollLeft / track.clientWidth);
+
+    const showSlide = (index: number) => {
+      const target = Math.max(0, Math.min(total - 1, index));
+      track.scrollLeft = target * track.clientWidth;
+    };
+
+    track.addEventListener('scroll', () => {
+      const index = currentSlide();
+      const label = countLabel.replace('{current}', String(index + 1)).replace('{total}', String(total));
+      if (counter.textContent !== label) counter.textContent = label;
+      previous.setAttribute('aria-disabled', String(index <= 0));
+      next.setAttribute('aria-disabled', String(index >= total - 1));
+    }, { passive: true });
+
+    previous.addEventListener('click', () => showSlide(currentSlide() - 1));
+    next.addEventListener('click', () => showSlide(currentSlide() + 1));
+    track.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        showSlide(currentSlide() + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+    controls.hidden = false;
+  }
+</script>

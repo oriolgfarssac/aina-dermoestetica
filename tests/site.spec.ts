@@ -60,6 +60,41 @@ test('native mobile menu is keyboard operable', async ({ page }) => {
   await expect(page).toHaveURL('/tractaments/');
 });
 
+test('homepage gallery follows buttons, keyboard and horizontal scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/es/');
+  const gallery = page.getByRole('region', { name: 'Galería' });
+  const track = gallery.getByRole('group');
+  const counter = gallery.getByRole('status');
+  const previous = gallery.getByRole('button', { name: 'Foto anterior' });
+  const next = gallery.getByRole('button', { name: 'Foto siguiente' });
+
+  await expect(counter).toHaveText('Foto 1 de 3');
+  await expect(previous).toBeDisabled();
+  await next.click();
+  await expect(counter).toHaveText('Foto 2 de 3');
+  await track.press('ArrowRight');
+  await expect(counter).toHaveText('Foto 3 de 3');
+  await expect(next).toBeDisabled();
+  await track.evaluate((element) => { element.scrollLeft = element.clientWidth; });
+  await expect(counter).toHaveText('Foto 2 de 3');
+  await previous.click();
+  await expect(counter).toHaveText('Foto 1 de 3');
+});
+
+test('homepage shows the portrait before the approach and consultation photo in both languages', async ({ page }) => {
+  for (const [path, portrait, approach, about, consultation] of [
+    ['/', /Retrat .*bata blanca/, 'La meva manera de cuidar', 'Hola, soc l’Aina.', /mascareta i guants blaus/],
+    ['/es/', /Retrato .*bata blanca/, 'Mi manera de cuidar', 'Hola, soy Aina.', /mascarilla y guantes azules/],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator('.hero').getByRole('img')).toHaveAttribute('alt', portrait);
+    await expect(page.locator('.about-band').getByRole('img')).toHaveAttribute('alt', consultation);
+    const headings = await page.locator('main h1, main h2').allTextContents();
+    expect(headings.slice(1, 3)).toEqual([approach, about]);
+  }
+});
+
 test('catalogue and links work without JavaScript', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
   await page.goto('/tractaments/');
