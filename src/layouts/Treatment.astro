@@ -27,7 +27,7 @@ const notes = (['suitability', 'preparation', 'aftercare', 'precautions'] as con
     <header class:list={['shell', 'detail-hero', data.photo && 'editorial-split']}>
       <div class="page-intro">
         <p class="kicker">{data.category}</p>
-        <h1>{data.name}</h1><p>{data.intro}</p>
+        <h1>{data.name}</h1>
         <div class="detail-meta"><strong>{money(service.price)}</strong>{service.duration && <span>{service.duration} min</span>}</div>
         {service.available ? <a class="button button-dark" href={bookingUrl(item)}>{nav.booking}</a> : <p>{nav.unavailable}</p>}
       </div>
@@ -47,7 +47,7 @@ const notes = (['suitability', 'preparation', 'aftercare', 'precautions'] as con
     </div>
     {data.gallery.length > 0 && <section class="shell gallery">
       <h2>{nav.gallery}</h2>
-      <div class="gallery-grid">{data.gallery.map((photo) => <Photo {photo} ratio={4 / 3} sizes="(max-width: 599px) calc(100vw - 40px), 610px" />)}</div>
+      <div class="gallery-grid">{data.gallery.map((photo) => <Photo {photo} sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 1311px) calc(50vw - 42px), 614px" />)}</div>
     </section>}
     {data.faq.length > 0 && <section class="about-band">
       <div class="shell section-pad faq">

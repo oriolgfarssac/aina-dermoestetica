@@ -4,10 +4,10 @@ locale: es
 seo:
   title: Aina Dermoestètica | Cuidado facial en Barcelona
   description: Cuidado y regeneración facial y rellenos con ácido hialurónico en Barcelona. Descubre los tratamientos y pide cita con Aina.
-kicker: INFERMERA DERMOESTÉTICA
+kicker: ENFERMERIA DERMOESTÉTICA
 title: Tu piel,
 emphasis: a tu ritmo.
-intro: Cuidado de la piel con evidencia cientifica.
+intro: Cuidado de la piel con evidencia científica.
 primary: Explora los tratamientos
 secondary: Conoce a Aina
 about:

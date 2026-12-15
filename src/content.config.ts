@@ -18,7 +18,7 @@ const pages = defineCollection({
     const base = z.object({ locale, slug: slug.optional(), seo, kicker: text, title: text, intro: text, verified: z.boolean().default(false), social: photo.optional() });
     return z.discriminatedUnion('type', [
       base.extend({ type: z.literal('home'), emphasis: text, hero: photo, heroCaption: text.optional(), primary: text, secondary: text, about: section.extend({ kicker: text, photo, cta: text }), gallery: z.object({ title: text, photos: z.array(photo).min(1) }), values: z.object({ title: text, paragraphs: z.array(text).min(1), items: z.array(section).min(1) }), appointment: section }),
-      base.extend({ type: z.literal('treatments'), categoriesLabel: text, empty: text }),
+      base.extend({ type: z.literal('treatments'), categoriesLabel: text, empty: text, fillersIntro: z.array(text).min(1) }),
       base.extend({ type: z.literal('about'), photo, philosophy: section, values: z.array(section).min(1), credentials: z.array(text).default([]), appointment: section }),
       base.extend({ type: z.literal('booking'), calendarLabel: text, noAvailableDays: text, form: z.object({ treatment: text, chooseTreatment: text, date: text, time: text, chooseTime: text, name: text, review: text, reviewTitle: text, amend: text, send: text, deliveryPending: text, noTimes: text, noTreatments: text, duration: text, price: text, confirmation: text, privacy: text, dateError: text, timeError: text, treatmentError: text, nameError: text, javascript: text, greeting: text, request: text, availability: text, closing: text }) }),
       base.extend({ type: z.literal('contact'), channels: text, location: text, hours: text, pendingLocation: text, pendingHours: text, directions: text, appointment: section }),

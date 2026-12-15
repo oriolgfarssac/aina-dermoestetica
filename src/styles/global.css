@@ -199,7 +199,7 @@
   .detail-notes dd { @apply mt-1 text-muted; }
   .gallery { @apply py-12; }
   .gallery-grid { @apply mt-5 grid gap-5; }
-  .gallery-grid img { @apply aspect-[4/3] object-cover; }
+  .gallery-grid img { @apply aspect-[4/3] max-h-[28rem] bg-cream object-contain; }
   .gallery-track {
     @apply mt-5 flex gap-4 overflow-x-auto;
     scroll-snap-type: x mandatory;
