@@ -6,7 +6,7 @@ seo:
   description: Cura i regeneració facial i reompliments amb àcid hialurònic a Barcelona. Descobreix els tractaments i demana cita amb l’Aina.
 kicker: INFERMERA DERMOESTÈTICA
 title: La teva pell,
-emphasis: el teu ritme.
+emphasis: al teu ritme.
 intro: Cura de la teva pell amb evidència científica.
 primary: Explora els tractaments
 secondary: Coneix l’Aina
